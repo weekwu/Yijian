@@ -1,0 +1,209 @@
+import SwiftUI
+import WidgetKit
+import AppKit
+import UniformTypeIdentifiers
+
+private typealias ViewState<Value> = SwiftUI.State<Value>
+
+@main
+struct YijianApp: App {
+    @StateObject private var reading = ReadingStore()
+    var body: some Scene {
+        WindowGroup("一笺") {
+            ReadingView(store: reading)
+                .onAppear {
+                    if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"), let icon = NSImage(contentsOf: url) {
+                        NSApplication.shared.applicationIconImage = icon
+                    }
+                    WidgetCenter.shared.reloadAllTimelines()
+                }
+                .onOpenURL { url in
+                    reading.open(url)
+                    NSApplication.shared.activate(ignoringOtherApps: true)
+                }
+        }
+        .defaultSize(width: 800, height: 620)
+        Settings { ReadingSettings(store: reading) }
+    }
+}
+
+struct ReadingView: View {
+    @ObservedObject var store: ReadingStore
+    @ViewState private var query = ""
+    @ViewState private var favoritesOnly = false
+    @ViewState private var copied = false
+    private var poems: [Poem] { store.poems(matching: query, favoritesOnly: favoritesOnly) }
+    var body: some View {
+        NavigationSplitView {
+            VStack(spacing: 12) {
+                Picker("诗库范围", selection: $favoritesOnly) {
+                    Text("全部诗词").tag(false)
+                    Text("收藏").tag(true)
+                }.pickerStyle(.segmented).padding(.horizontal, 12)
+                if store.showCollections {
+                    Picker("诗集", selection: $store.collection) {
+                        Text("全部诗集").tag("")
+                        ForEach(store.collections, id: \.self) { name in Text(name).tag(name) }
+                    }
+                    .labelsHidden().pickerStyle(.menu).controlSize(.small)
+                    .padding(.horizontal, 12).accessibilityLabel("诗集筛选")
+                }
+                List(selection: Binding<String?>(
+                    get: { store.poem.id },
+                    set: { id in
+                        if let poem = poems.first(where: { $0.id == id }) { store.select(poem) }
+                    }
+                )) {
+                    ForEach(poems) { poem in
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(poem.title).font(.system(size: 13, weight: .medium))
+                            Text("\(poem.dynasty) · \(poem.author)").font(.system(size: 11)).foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 5)
+                        .contentShape(Rectangle())
+                        .tag(poem.id)
+                    }
+                }.listStyle(.sidebar)
+                Text("\(poems.count) 首").font(.caption).foregroundStyle(.secondary).padding(.bottom, 10)
+            }
+            .padding(.top, 12)
+            .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
+            .searchable(text: $query, prompt: "诗名、作者或全文")
+        } detail: {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(spacing: 20) {
+                        if store.showSeal { PoetrySeal().frame(width: 20, height: 20) }
+                        Text(store.poem.title).font(store.poetryFont.font(size: 26)).multilineTextAlignment(.center)
+                        Text("\(store.poem.dynasty) · \(store.poem.author)").font(.system(size: 12)).foregroundStyle(.secondary)
+                        if store.showCollections && !store.collections(for: store.poem).isEmpty {
+                            HStack(spacing: 6) {
+                                ForEach(store.collections(for: store.poem), id: \.self) { name in
+                                    Button { store.collection = name } label: {
+                                        Text(name).font(.system(size: 10)).foregroundStyle(.secondary)
+                                            .padding(.horizontal, 9).padding(.vertical, 4)
+                                            .background(.primary.opacity(0.04), in: Capsule())
+                                    }.buttonStyle(.plain).accessibilityHint("筛选此诗集")
+                                }
+                            }
+                        }
+                        Divider().frame(width: 36).padding(.vertical, 8)
+                        PoetryText(text: store.fullText ?? "全文暂未收录。\n\(store.poem.lines.joined(separator: "，"))", highlight: store.highlightEndings, accent: store.accent)
+                            .font(store.poetryFont.font(size: store.fontSize)).lineSpacing(14)
+                            .multilineTextAlignment(.center).textSelection(.enabled)
+                    }
+                    .frame(maxWidth: .infinity).padding(.horizontal, 28).padding(.vertical, 42)
+                }
+                Divider()
+                HStack(spacing: 18) {
+                    Button("上一首", systemImage: "chevron.left") { store.previous(); copied = false }
+                        .disabled(store.history.isEmpty)
+                    Button("换一笺", systemImage: "chevron.right") { store.next(in: poems); copied = false }
+                        .disabled(poems.isEmpty)
+                    Spacer()
+                    Button(store.isFavorite ? "已收藏" : "收藏", systemImage: store.isFavorite ? "heart.fill" : "heart") { store.toggleFavorite() }
+                    Button(copied ? "已复制" : "复制诗词", systemImage: "doc.on.doc") {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(store.copyText, forType: .string)
+                        copied = true
+                    }
+                }.buttonStyle(.borderless).padding(18)
+                Link("上网搜索这首诗", destination: store.poem.searchURL)
+                    .font(.system(size: 12)).padding(.bottom, 18)
+            }.background(.ultraThinMaterial)
+        }
+        .frame(minWidth: 680, minHeight: 460)
+        .onChange(of: store.poem.id) { _, _ in copied = false }
+    }
+}
+
+struct FavoriteDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    var data: Data
+    init(data: Data = Data()) { self.data = data }
+    init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents else { throw FavoriteBackupError.invalid }
+        self.data = data
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
+}
+struct ReadingSettings: View {
+    @ObservedObject var store: ReadingStore
+    @ViewState private var exporting = false
+    @ViewState private var importing = false
+    @ViewState private var document = FavoriteDocument()
+    @ViewState private var notice = ""
+    @ViewState private var showNotice = false
+    private func report(_ message: String) { notice = message; showNotice = true }
+    var body: some View {
+        Form {
+            Section("阅读") {
+                Picker("换诗方式", selection: $store.randomOrder) {
+                    Text("随机 · 避开最近读过的诗").tag(true)
+                    Text("按诗库顺序").tag(false)
+                }
+                Text("上一首返回实际阅读记录，保留最近 5 首，退出后也能继续。")
+                    .font(.caption).foregroundStyle(.secondary)
+                Picker("诗词字体", selection: $store.poetryFont) {
+                    ForEach(PoetryFont.allCases, id: \.self) { font in Text(font.name).tag(font) }
+                }
+                Toggle("句末点色", isOn: $store.highlightEndings)
+                if store.highlightEndings {
+                    Picker("句末颜色", selection: $store.accent) {
+                        ForEach(PoetryAccent.allCases, id: \.self) { color in Text(color.name).tag(color) }
+                    }
+                }
+                Text("每半句最后一个汉字点色，标点与正文注记保持原样；这不是押韵标注。")
+                    .font(.caption).foregroundStyle(.secondary)
+                Slider(value: $store.fontSize, in: 17...30, step: 1) {
+                    Text("正文字号 · \(Int(store.fontSize))")
+                }
+                Toggle("显示阅读页印章", isOn: $store.showSeal)
+            }
+            Section("诗集") {
+                Toggle("显示诗集标签和筛选", isOn: $store.showCollections)
+                if store.showCollections {
+                    Picker("当前诗集", selection: $store.collection) {
+                        Text("全部诗集").tag("")
+                        ForEach(store.collections, id: \.self) { name in Text(name).tag(name) }
+                    }
+                }
+                Text("仅保留原数据中可确认的诗集归属。作者可在搜索栏输入，无标签的诗仍保留在全部诗词中。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section("收藏备份") {
+                HStack {
+                    Button("导出收藏…") {
+                        do { document = FavoriteDocument(data: try store.exportFavorites()); exporting = true }
+                        catch { report(error.localizedDescription) }
+                    }
+                    Button("导入收藏…") { importing = true }
+                }
+                Text("导入会合并收藏，不覆盖现有收藏。备份只包含诗名、作者和诗词标识。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section("桌面小组件") {
+                Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章和详情入口。各卡片单独设置。")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped).padding(16).frame(width: 450, height: 560)
+        .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "一笺收藏") { result in
+            if case .failure(let error) = result, (error as NSError).code != NSUserCancelledError { report(error.localizedDescription) }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+            do {
+                let url = try result.get()
+                let granted = url.startAccessingSecurityScopedResource()
+                defer { if granted { url.stopAccessingSecurityScopedResource() } }
+                let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+                if (attributes[.size] as? NSNumber)?.intValue ?? 0 > 2_000_000 { throw FavoriteBackupError.tooLarge }
+                let summary = try store.importFavorites(Data(contentsOf: url))
+                report("新增 \(summary.added) 首，已有 \(summary.existing) 首，未匹配 \(summary.unknown) 条。")
+            } catch { if (error as NSError).code != NSUserCancelledError { report(error.localizedDescription) } }
+        }
+        .alert("收藏备份", isPresented: $showNotice) { Button("好", role: .cancel) {} } message: { Text(notice) }
+
+    }
+}
