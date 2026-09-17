@@ -1,34 +1,44 @@
 import Foundation
 @main struct IntentChecks {
     static func main() async throws {
-        for accent in WidgetAccentChoice.allCases {
-            precondition(WidgetAccentChoice.caseDisplayRepresentations[accent] != nil)
+        let fontOptions = try await WidgetFontOptions().results()
+        let accentOptions = try await WidgetAccentOptions().results()
+        precondition(fontOptions == PoetryFont.allCases.map(\.name))
+        precondition(accentOptions == PoetryAccent.allCases.map(\.name))
+        for accent in PoetryAccent.allCases {
             let configuration = PoetryConfiguration()
-            configuration.endingColor = accent
+            configuration.endingColor = accent.name
             configuration.highlightEndings = true
-            precondition(configuration.accent == accent.accent && configuration.highlightEndings)
+            precondition(configuration.accent == accent && configuration.highlightEndings)
         }
-        for font in WidgetFontChoice.allCases {
-            precondition(WidgetFontChoice.caseDisplayRepresentations[font] != nil)
+        for font in PoetryFont.allCases {
             let configuration = PoetryConfiguration()
-            configuration.fontChoice = font
-            precondition(configuration.poetryFont == font.font)
+            configuration.fontChoice = font.name
+            precondition(configuration.poetryFont == font)
+        }
+        // These are the actual archived values observed from existing desktop cards.
+        for (index, font) in PoetryFont.allCases.enumerated() {
+            let configuration = PoetryConfiguration()
+            configuration.fontChoice = String(index)
+            configuration.endingColor = String(index)
+            let entries = PoetryProvider(ink: true).entries(starting: .now, configuration: configuration)
+            precondition(entries.allSatisfy { $0.poetryFont == font && $0.accent == PoetryAccent.allCases[index] })
         }
         for frequency in RotationFrequency.allCases { precondition(RotationFrequency.caseDisplayRepresentations[frequency] != nil) }
         for ink in [false, true] {
-            for font in WidgetFontChoice.allCases {
-                for accent in WidgetAccentChoice.allCases {
+            for font in PoetryFont.allCases {
+                for accent in PoetryAccent.allCases {
                     let configuration = PoetryConfiguration()
-                    configuration.fontChoice = font
-                    configuration.endingColor = accent
+                    configuration.fontChoice = font.name
+                    configuration.endingColor = accent.name
                     configuration.highlightEndings = true
                     let entries = PoetryProvider(ink: ink).entries(starting: Date(timeIntervalSince1970: 12345), configuration: configuration)
                     precondition(entries.count == 9)
-                    precondition(entries.allSatisfy { $0.poetryFont == font.font && $0.accent == accent.accent && $0.highlightEndings })
+                    precondition(entries.allSatisfy { $0.poetryFont == font && $0.accent == accent && $0.highlightEndings })
                 }
             }
         }
-        print("PASS: 18 appearance combinations survive all 9 actual provider timeline entries")
+        print("PASS: string option providers and 18 timeline combinations; does NOT verify OS configuration archive decoding")
         let key = "verification.selection"
         defer { UserDefaults.standard.removeObject(forKey: key) }
         precondition(NextPoemIntent.openAppWhenRun == false)

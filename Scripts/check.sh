@@ -21,6 +21,7 @@ xcrun swiftc -module-cache-path "$check_dir/cache" Shared/Poem.swift App/Reading
 CFFIXED_USER_HOME="$check_dir/home" "$check_dir/reading" App/FullPoems.json App/PoemCollections.json
 if xcodebuild -version >/dev/null 2>&1; then
     xcodebuild -project Yijian.xcodeproj -scheme Yijian -configuration Debug -derivedDataPath "$check_dir/build" CODE_SIGNING_ALLOWED=NO build
+    python3 Tests/WidgetMetadataChecks.py "$check_dir/build/Build/Products/Debug/Yijian.app"
 else
     echo "Source checks passed. Full bundle build requires Xcode."
 fi

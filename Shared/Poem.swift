@@ -1507,43 +1507,39 @@ enum RotationFrequency: String, AppEnum {
     }
 }
 
-// Keep the WidgetKit wire types separate from the app's persisted domain choices.
-// Direct AppEnum declarations let metadata extraction and runtime case lookup agree.
-enum WidgetFontChoice: Int, AppEnum {
-    case songti = 0
-    case hiragino = 1
-    case system = 2
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "诗词字体"
-    static var caseDisplayRepresentations: [WidgetFontChoice: DisplayRepresentation] = [
-        .songti: "宋体", .hiragino: "冬青黑体", .system: "系统黑体"
-    ]
-    var font: PoetryFont {
-        switch self { case .songti: .songti; case .hiragino: .hiragino; case .system: .system }
-    }
+// Store native primitive strings in WidgetKit's configuration archive. AppEnum
+// decoding on the preview runtime was falling back to the default choices.
+struct WidgetFontOptions: DynamicOptionsProvider {
+    func results() async throws -> [String] { PoetryFont.allCases.map(\.name) }
+    func defaultResult() async -> String? { "宋体" }
 }
-
-enum WidgetAccentChoice: Int, AppEnum {
-    case vermilion = 0
-    case rose = 1
-    case ochre = 2
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "句末颜色"
-    static var caseDisplayRepresentations: [WidgetAccentChoice: DisplayRepresentation] = [
-        .vermilion: "朱红", .rose: "胭脂", .ochre: "赭金"
-    ]
-    var accent: PoetryAccent {
-        switch self { case .vermilion: .vermilion; case .rose: .rose; case .ochre: .ochre }
-    }
+struct WidgetAccentOptions: DynamicOptionsProvider {
+    func results() async throws -> [String] { PoetryAccent.allCases.map(\.name) }
+    func defaultResult() async -> String? { "朱红" }
 }
 
 struct PoetryConfiguration: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "一笺设置"
     static var description = IntentDescription("选择自动轮换频率。轻点诗笺可立即换一首。")
     static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$frequency; \.$randomOrder; \.$fontChoice; \.$highlightEndings; \.$endingColor; \.$showSeal; \.$showSearch } }
-    @Parameter(title: "诗词字体", default: .songti) var fontChoice: WidgetFontChoice
-    var poetryFont: PoetryFont { fontChoice.font }
+    @Parameter(title: "诗词字体", optionsProvider: WidgetFontOptions()) var fontChoice: String?
+    var poetryFont: PoetryFont {
+        // Existing v0.9.3 cards archive integer enum identifiers as "0"/"1"/"2".
+        switch fontChoice {
+        case "1": return .hiragino
+        case "2": return .system
+        default: return PoetryFont.allCases.first { $0.name == fontChoice || $0.rawValue == fontChoice } ?? .songti
+        }
+    }
     @Parameter(title: "句末点色", default: false) var highlightEndings: Bool
-    @Parameter(title: "句末颜色", default: .vermilion) var endingColor: WidgetAccentChoice
-    var accent: PoetryAccent { endingColor.accent }
+    @Parameter(title: "句末颜色", optionsProvider: WidgetAccentOptions()) var endingColor: String?
+    var accent: PoetryAccent {
+        switch endingColor {
+        case "1": return .rose
+        case "2": return .ochre
+        default: return PoetryAccent.allCases.first { $0.name == endingColor || $0.rawValue == endingColor } ?? .vermilion
+        }
+    }
     @Parameter(title: "轮换频率", default: .threeHours) var frequency: RotationFrequency
     @Parameter(title: "随机换诗", default: true) var randomOrder: Bool
     @Parameter(title: "显示印章", default: false) var showSeal: Bool
