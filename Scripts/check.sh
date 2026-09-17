@@ -22,6 +22,7 @@ CFFIXED_USER_HOME="$check_dir/home" "$check_dir/reading" App/FullPoems.json App/
 if xcodebuild -version >/dev/null 2>&1; then
     xcodebuild -project Yijian.xcodeproj -scheme Yijian -configuration Debug -derivedDataPath "$check_dir/build" CODE_SIGNING_ALLOWED=NO build
     python3 Tests/WidgetMetadataChecks.py "$check_dir/build/Build/Products/Debug/Yijian.app"
+    python3 Tests/PaintingResourceChecks.py "$check_dir/build/Build/Products/Debug/Yijian.app/Contents/PlugIns/YijianWidget.appex/Contents/Resources/Paintings"
 else
     echo "Source checks passed. Full bundle build requires Xcode."
 fi

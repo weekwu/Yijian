@@ -11,6 +11,7 @@ for bundle in (app, app / "Contents/PlugIns/YijianWidget.appex"):
         parameter = parameters[name]
         assert parameter["valueType"] == {"primitive": {"wrapper": {"typeIdentifier": 0}}}, parameter
         assert parameter["dynamicOptionsSupport"] != 0, parameter
+    assert parameters["showPainting"]["valueType"] == {"primitive": {"wrapper": {"typeIdentifier": 1}}}
     assert not {"WidgetFontChoice", "WidgetAccentChoice"}.intersection(e["identifier"] for e in metadata["enums"])
     print(f"PASS: {bundle.name}: font/color archived as native strings with option providers")
 print("This checks shipping metadata; it does not simulate the OS editor save/restore.")

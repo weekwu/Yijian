@@ -39,6 +39,16 @@ import Foundation
             }
         }
         print("PASS: string option providers and 18 timeline combinations; does NOT verify OS configuration archive decoding")
+        let paintings = (0..<50).map { PaintingArtwork(objectID: $0, title: "test", artistDisplayName: "test", file: "test.jpg", objectURL: "https://example.invalid") }
+        let anchor = Date(timeIntervalSince1970: 123456)
+        let cycle = (0..<50).map { PaintingLibrary.artwork(at: anchor.addingTimeInterval(Double($0) * 3600), interval: 3600, anchor: anchor, startIndex: 17, items: paintings)!.objectID }
+        precondition(Set(cycle).count == 50)
+        precondition(PaintingLibrary.artwork(at: anchor, interval: 3600, anchor: anchor, startIndex: 17, items: paintings)?.objectID == cycle[0])
+        precondition(PaintingLibrary.artwork(at: anchor.addingTimeInterval(3599), interval: 3600, anchor: anchor, startIndex: 17, items: paintings)?.objectID == cycle[0])
+        precondition(PaintingLibrary.artwork(at: anchor.addingTimeInterval(50 * 3600), interval: 3600, anchor: anchor, startIndex: 17, items: paintings)?.objectID == cycle[0])
+        precondition(PaintingLibrary.artwork(at: anchor, interval: 3600, anchor: anchor, startIndex: 17, items: []) == nil)
+        precondition(!PoetryConfiguration().showPainting)
+        print("PASS: 50-artwork stable shuffle, boundaries, full cycle and disabled default")
         let key = "verification.selection"
         defer { UserDefaults.standard.removeObject(forKey: key) }
         precondition(NextPoemIntent.openAppWhenRun == false)

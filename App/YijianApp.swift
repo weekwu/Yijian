@@ -198,8 +198,10 @@ struct ReadingSettings: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("桌面小组件") {
-                Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章和详情入口。各卡片单独设置，App 内的配色不会同步改变桌面卡片。如果旧卡片的设置不生效，可重新添加一张检查。")
+                Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章、详情入口及国画模式。国画只在大尺寸小组件生效，上半部画、下半部诗，默认关闭。各卡片单独设置，App 内的配色不会同步改变桌面卡片。")
                     .foregroundStyle(.secondary)
+                Link("国画来源 · 大都会博物馆开放资源", destination: URL(string: "https://www.metmuseum.org/hubs/open-access")!)
+                    .font(.caption)
             }
         }
         .formStyle(.grouped).padding(16).frame(width: 450, height: 560)

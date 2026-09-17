@@ -1521,7 +1521,7 @@ struct WidgetAccentOptions: DynamicOptionsProvider {
 struct PoetryConfiguration: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "一笺设置"
     static var description = IntentDescription("选择自动轮换频率。轻点诗笺可立即换一首。")
-    static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$frequency; \.$randomOrder; \.$fontChoice; \.$highlightEndings; \.$endingColor; \.$showSeal; \.$showSearch } }
+    static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$frequency; \.$randomOrder; \.$fontChoice; \.$highlightEndings; \.$endingColor; \.$showSeal; \.$showSearch; \.$showPainting } }
     @Parameter(title: "诗词字体", optionsProvider: WidgetFontOptions()) var fontChoice: String?
     var poetryFont: PoetryFont {
         // Existing v0.9.3 cards archive integer enum identifiers as "0"/"1"/"2".
@@ -1544,4 +1544,5 @@ struct PoetryConfiguration: WidgetConfigurationIntent {
     @Parameter(title: "随机换诗", default: true) var randomOrder: Bool
     @Parameter(title: "显示印章", default: false) var showSeal: Bool
     @Parameter(title: "显示详情按钮", default: true) var showSearch: Bool
+    @Parameter(title: "国画模式（仅大尺寸）", default: false) var showPainting: Bool
 }

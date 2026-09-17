@@ -41,6 +41,7 @@ struct PoetryEntry: TimelineEntry {
     var randomOrder = true
     var showSeal = false
     var showSearch = true
+    var artwork: PaintingArtwork? = nil
     var nextIndex: Int {
         let current = Poetry.poems.firstIndex(of: poem) ?? 0
         if randomOrder { return (current + Int.random(in: 1..<Poetry.poems.count)) % Poetry.poems.count }
@@ -58,16 +59,16 @@ struct PoetryProvider: AppIntentTimelineProvider {
     }
     func snapshot(for configuration: PoetryConfiguration, in context: Context) async -> PoetryEntry {
         #if DEBUG
-        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("build15 inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
+        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("build16 inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
         #endif
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
         let date = Date()
-        return PoetryEntry(date: date, poem: context.isPreview ? Poetry.poems[0] : selectedPoem(at: date, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch)
+        return PoetryEntry(date: date, poem: context.isPreview ? Poetry.poems[0] : selectedPoem(at: date, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch, artwork: configuration.showPainting ? PaintingLibrary.artwork(at: date, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index) : nil)
     }
     func timeline(for configuration: PoetryConfiguration, in context: Context) async -> Timeline<PoetryEntry> {
         #if DEBUG
-        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("build15 inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
+        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("build16 inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
         #endif
         return Timeline(entries: entries(starting: .now, configuration: configuration), policy: .atEnd)
     }
@@ -76,7 +77,7 @@ struct PoetryProvider: AppIntentTimelineProvider {
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
         return Poetry.dates(starting: date, interval: configuration.frequency.seconds, anchor: selection.anchor).map {
-            PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch)
+            PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch, artwork: configuration.showPainting ? PaintingLibrary.artwork(at: $0, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index) : nil)
         }
     }
     private func selectedPoem(at date: Date, configuration: PoetryConfiguration, selection: Selection) -> Poem {
@@ -95,12 +96,19 @@ struct PoetryWidgetView: View {
     var ink = false
     @Environment(\.widgetFamily) private var family
     @Environment(\.widgetRenderingMode) private var renderingMode
+    private var paintingMode: Bool { family == .systemLarge && entry.artwork != nil }
     var body: some View {
         #if DEBUG
         let _ = Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("render accent=\(entry.accent.rawValue, privacy: .public) mode=\(String(describing: renderingMode), privacy: .public)")
         #endif
         Button(intent: NextPoemIntent(key: entry.key, nextIndex: entry.nextIndex)) {
-            PoemCard(poem: entry.poem, compact: family == .systemSmall, spacious: family == .systemLarge, ink: ink, showSeal: entry.showSeal, poetryFont: entry.poetryFont, highlightEndings: entry.highlightEndings, accent: entry.accent)
+            Group {
+                if paintingMode, let artwork = entry.artwork {
+                    PaintingPoemCard(poem: entry.poem, artwork: artwork, ink: ink, showSeal: entry.showSeal, showSearch: entry.showSearch, poetryFont: entry.poetryFont, highlightEndings: entry.highlightEndings, accent: entry.accent)
+                } else {
+                    PoemCard(poem: entry.poem, compact: family == .systemSmall, spacious: family == .systemLarge, ink: ink, showSeal: entry.showSeal, poetryFont: entry.poetryFont, highlightEndings: entry.highlightEndings, accent: entry.accent)
+                }
+            }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
         }
@@ -109,7 +117,20 @@ struct PoetryWidgetView: View {
         .accessibilityLabel("\(entry.poem.lines.joined(separator: "，"))。\(entry.poem.dynasty)代，\(entry.poem.author)")
         .accessibilityHint("轻点换一笺，不打开 App")
         .overlay(alignment: .topTrailing) {
-            if entry.showSearch {
+            if entry.showSearch && paintingMode {
+                GeometryReader { geometry in
+                    Link(destination: entry.poem.detailURL) {
+                        Image(systemName: "magnifyingglass")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(ink ? Color.white.opacity(0.65) : Color.secondary)
+                            .frame(width: 24, height: 24).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("查看《\(entry.poem.title)》")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .padding(.trailing, 22).padding(.top, geometry.size.height * 0.48 + 8)
+                }
+            } else if entry.showSearch {
                 Link(destination: entry.poem.detailURL) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 11, weight: .medium))
