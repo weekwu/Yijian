@@ -1,26 +1,25 @@
-# 一笺 · 首次发布核对（2026-09-17）
+# 一笺 · 发布前事项（2026-09-17）
 
-功能层面已接近 v1.0：离线诗库、全文阅读与搜索、集合筛选、收藏及备份、原生设置、桌面自动轮换与交互。正文注记和长诗排版保留。
+当前为 V0.9 系列本机预览，不以已有功能数量判断可正式上架。先验证中国画艺术版、宽屏 App 和大尺寸组件的设计与付费价值。商店提交延后。
 
-## 当前尚未完成
+## 产品阶段
 
-- 胭脂/赭金在实际小组件或 App 中切换验证；已调整文字刷新身份，不能把渲染预览当作问题已解决的证据。Mac 锁屏，待用户解锁及确认问题发生位置。
-- 实际桌面小/中/大尺寸的详情跳转、字体和颜色设置；真实关闭 App 自动轮换此前通过，后续需要最终发布包回归。
-- 正式 Bundle ID、开发者团队和分发签名；当前 com.example.yijian 与 ad-hoc 仅供本机预览。
-- 代码整体许可证与作者信息；第三方诗库 MIT 许可及来源已随包提供。
-- 隐私政策、App Store 数据隐私申报与所用 API 的隐私清单审核；当前使用本机 UserDefaults 与用户所选收藏备份文件，无分析 SDK。
-- 商店说明、支持联系方式及网页、截图和 App Store Connect 上传/验证/送审。
-- 在另一台 Mac 安装、首次添加小组件、升级保留收藏与备份恢复的体验检查。
+- V0.9 已作为本地 Git 回退点保存；V0.9.1 调整 Widget 点色。代码渲染三色正常，实际桌面胭脂/赭金仍待复查。
+- 核实并试作少量开放许可中国画，保留纯玻璃版；观察图片资源对体积、内存与能耗的影响。
+- 本地内容包格式目前为设计稿，尚未实现用户文本导入或 App/Widget 共享诗库。
+- 对免费基础与付费艺术版做用户验证，再决定功能与价格。
 
-## 两种分发方式
+## 将来分发前
 
-App Store：先配置正式签名并归档，完成隐私资料和截图，再提交验证与审核。中国画不是当前版本发布的前提，可作为 v2 更新。
+- 实际桌面各尺寸的详情跳转、字体、点色；最终发布包关闭 App 自动轮换回归。
+- 正式 Bundle ID、开发者团队与分发签名；当前 com.example.yijian 和 ad-hoc 仅供本机预览。
+- 在另一台 Mac 检查首次添加、升级保留收藏及备份恢复。
+- 代码整体许可证与作者信息；第三方诗库 MIT 已随包提供；逐件记录画作来源和许可。
+- 隐私政策、数据隐私申报、所用 API 隐私清单审核。
+- 个人注册资料与大陆地区实际分类及适用资质核查。
+- 若加入付费艺术版，完成购买、恢复购买及离线访问设计与测试。
+- 商店截图、支持联系方式、上传验证与送审；目前未进行这些操作。
 
-直接分发安装包：需要 Developer ID 分发签名与 Apple 公证，当前本机 ad-hoc 预览不能当作正式分发包。
+直接分发还需要 Developer ID 签名及公证，当前预览包也不能当正式安装包发布。
 
-依据：
-- [Apple 分发签名](https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac/)
-- [Apple 提交资料](https://developer.apple.com/app-store/submitting/)
-- [App 隐私](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy)
-- [商店截图](https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots)
-- [Developer ID](https://developer.apple.com/developer-id/)
+[Apple 提交说明](https://developer.apple.com/app-store/submitting/) · [Developer ID](https://developer.apple.com/developer-id/) · [中国区注册](https://developer.apple.com/cn/help/account/membership/enrolling-in-the-app)

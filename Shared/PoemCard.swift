@@ -29,7 +29,7 @@ struct PoemCard: View {
             Spacer(minLength: compact ? 10 : 18)
             VStack(alignment: .leading, spacing: spacious ? 22 : 10) {
                 ForEach(poem.lines, id: \.self) { line in
-                    PoetryText(text: line, highlight: highlightEndings, accent: accent, ink: ink)
+                    PoetryText(text: line, highlight: highlightEndings, accent: accent, ink: ink, nativeRuns: true)
                         .font(poetryFont.font(size: compact ? min(textSize, 21) : (spacious ? textSize * 1.3 : textSize)))
                         .tracking(compact ? 1 : 3)
                         .lineLimit(1)
@@ -118,6 +118,7 @@ struct PoetryText: View {
     var highlight = false
     var accent: PoetryAccent = .vermilion
     var ink = false
+    var nativeRuns = false
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         var attributed = AttributedString(text)
@@ -129,7 +130,21 @@ struct PoetryText: View {
                 attributed[start..<end].foregroundColor = accent.color(dark: ink || scheme == .dark)
             }
         }
-        return Text(attributed)
+        return (nativeRuns ? nativeText : Text(attributed))
             .id("\(accent.rawValue)-\(highlight)-\(ink)-\(scheme == .dark)")
     }
+    // Use explicit native Text color runs for the widget archive, instead of attributed-color runs.
+    private var nativeText: Text {
+        guard highlight else { return Text(text) }
+        let endings = PoetryEndings.offsets(in: text)
+        var result = Text(""), normal = ""
+        for (offset, character) in text.enumerated() {
+            if endings.contains(offset) {
+                result = result + Text(normal) + Text(String(character)).foregroundColor(accent.color(dark: ink || scheme == .dark))
+                normal = ""
+            } else { normal.append(character) }
+        }
+        return result + Text(normal)
+    }
+
 }
