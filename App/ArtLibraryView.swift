@@ -77,10 +77,10 @@ enum ArtProcessing {
         } catch { message = error.localizedDescription }
     }
     func importPhoto() async {
+        guard !busy else { return };busy = true;defer { busy = false }
         let panel = NSOpenPanel();panel.allowedContentTypes = [.jpeg, .png, .tiff, .heic, .gif, .image];panel.canChooseFiles = true;panel.canChooseDirectories = false;panel.allowsMultipleSelection = false;panel.prompt = "导入图片"
         let response = await withCheckedContinuation { continuation in panel.begin { result in continuation.resume(returning: result) } }
         guard response == .OK, let url = panel.url else { return }
-        busy = true;defer { busy = false }
         let accessed = url.startAccessingSecurityScopedResource();defer { if accessed { url.stopAccessingSecurityScopedResource() } }
         do {
             guard let root = PersonalPaintings.root else { throw artError("画库共享目录不可用。") }
@@ -184,7 +184,7 @@ struct ArtEditor: View {
                     }.frame(height: 340)
                     Toggle("保留整幅（适合折扇）",isOn: $full)
                     if !full {
-                        HStack { Text("取景大小");Slider(value: $width,in: 0.02...min(1,2*Double(original.height)/Double(original.width)));Text("\(Int(crop[2]*Double(original.width))) × \(Int(crop[3]*Double(original.height)))").font(.caption).monospacedDigit() }
+                        HStack { Text("取景大小");Slider(value: $width,in: min(0.02,Double(original.height)/Double(original.width))...min(1,2*Double(original.height)/Double(original.width)));Text("\(Int(crop[2]*Double(original.width))) × \(Int(crop[3]*Double(original.height)))").font(.caption).monospacedDigit() }
                         if crop[2]*Double(original.width)<960 { Text("选区小于成品尺寸，可能不够清晰。可以扩大取景。").font(.caption).foregroundStyle(.secondary) }
                     }
                     HStack {
