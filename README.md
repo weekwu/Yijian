@@ -139,3 +139,13 @@ App 与 Widget 共享配置类型声明，但保存的偏好仍分别独立：Ap
 ## V0.10.2 人工审核画库
 
 46 幅原画的 61 个保留选区，960×480 JPEG 共 11,016,587 bytes。只收录人工保留项，独立选区使用 variantID 与不同文件名，馆藏 objectID 保留来源含义。裁剪坐标与原图哈希见 manifest；完整审核记录见 Scripts/painting-human-review.json。高清原图和独立审核工具不编入产品，运行时仍只读取成品，无实时裁剪。
+
+## V0.11.0 本地画库
+
+主窗口工具栏「画库」与设置提供独立画库窗口。默认 61 个构图可查看原图、重新裁剪、恢复默认或停用；个人图片可通过原生选择器导入并另存构图。所有原图在主 App，Widget 不包含原图；实际成品在保存时生成 960×480 JPEG，控件预览不编码图片。App 与 Widget 通过 group.com.example.yijian 的 Paintings/library.json 分享成品索引、停用列表和修改，刷新 WidgetKit 时间线；无常驻后台。原默认成品不被覆写，个人修改保存为新文件。个人导入仅本机存储，不作为公共资源授权依据。
+
+当前为保证已审核国画可以离线微调，主 App 额外保留约 96 MiB 高清原图，Widget 仍只含约 10.5 MiB 成品；运行时只读取正在编辑的一张原图。这一磁盘代价需在正式发行前按实际质量要求复核。
+
+### 本机预览存储与正式签名
+
+已实测临时签名的 macOS App 无法写入 App Group。Debug 专用 entitlement 仅允许 ~/Library/Application Support/YijianPersonalArt/，App 和 Widget 用同一专用目录，真实 App 保存和使用 Widget 同等权限的独立沙盒进程读取均已验证。Release entitlement 不包含临时文件例外，使用正式 App Group；正式团队签名和 App Group 注册在发行阶段验证。个人构图可移除并恢复，归档与原图仍保留，以免误删。

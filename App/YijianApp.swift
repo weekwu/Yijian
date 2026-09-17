@@ -37,11 +37,13 @@ struct YijianApp: App {
                 }
         }
         .defaultSize(width: 800, height: 620)
+        Window("画库", id: "paintings") { ArtLibraryView() }.defaultSize(width: 1000, height: 780)
         Settings { ReadingSettings(store: reading) }
     }
 }
 
 struct ReadingView: View {
+    @Environment(\.openWindow) private var openWindow
     @ObservedObject var store: ReadingStore
     @ViewState private var query = ""
     @ViewState private var favoritesOnly = false
@@ -128,6 +130,7 @@ struct ReadingView: View {
             }.background(.ultraThinMaterial)
         }
         .frame(minWidth: 680, minHeight: 460)
+        .toolbar { Button("画库", systemImage: "photo.on.rectangle") { openWindow(id: "paintings") } }
         .onChange(of: store.poem.id) { _, _ in copied = false }
     }
 }
@@ -143,6 +146,7 @@ struct FavoriteDocument: FileDocument {
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
 }
 struct ReadingSettings: View {
+    @Environment(\.openWindow) private var openWindow
     @ObservedObject var store: ReadingStore
     @ViewState private var exporting = false
     @ViewState private var importing = false
@@ -152,6 +156,9 @@ struct ReadingSettings: View {
     private func report(_ message: String) { notice = message; showNotice = true }
     var body: some View {
         Form {
+            Section("画库") {
+                Button("管理画作与导入图片", systemImage: "photo.on.rectangle") { openWindow(id: "paintings") }
+            }
             Section("阅读") {
                 Picker("换诗方式", selection: $store.randomOrder) {
                     Text("随机 · 避开最近读过的诗").tag(true)

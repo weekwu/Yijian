@@ -31,7 +31,15 @@
     "originalSHA256": "ee8ca74e894c63c8ab2b9a0befbfa3cdd2368b1bccc5190127cbd8f11134222e",
     "originalBytes": 1946463,
     "variantID": "met-53564-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-53564.jpg",
+    "cropNormalized": [
+      0.1782854385907928,
+      0.6979781749636625,
+      0.6526769538636988,
+      0.13143282158430236
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51610,
@@ -65,7 +73,15 @@
     "originalSHA256": "69b4597fc23e3504ff070650d5f93c17d74dd34fd1cf51f69ecb960b493833f9",
     "originalBytes": 2224544,
     "variantID": "met-51610-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51610.jpg",
+    "cropNormalized": [
+      0.1492771745840697,
+      0.3466001998546511,
+      0.6871708548073887,
+      0.5515534156976745
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51781,
@@ -99,7 +115,15 @@
     "originalSHA256": "56981cddbd5988f18af17c62b9dffad54611d751ce5f08dcfff06ce4d074d647",
     "originalBytes": 3983005,
     "variantID": "met-51781-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51781.jpg",
+    "cropNormalized": [
+      0.19537982562397294,
+      0.5998535156250001,
+      0.5976147037033882,
+      0.20401071947674415
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51793,
@@ -133,7 +157,15 @@
     "originalSHA256": "326d3102930d4d1931f08ac6fe4803e97d4bd69cc79e945f55bb509442143f5e",
     "originalBytes": 3979449,
     "variantID": "met-51793-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51793.jpg",
+    "cropNormalized": [
+      0.15641654554263534,
+      0.6810018849927325,
+      0.6697401889534889,
+      0.2511525708575583
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 53570,
@@ -167,7 +199,15 @@
     "originalSHA256": "4e0f697de08dee694d6654d2e47990e09efcceb56bd8ef2efdd3cc51dbcc21e2",
     "originalBytes": 4037779,
     "variantID": "met-53570-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-53570.jpg",
+    "cropNormalized": [
+      0.1233496850775194,
+      0.08975574582122078,
+      0.7601592781007751,
+      0.28505972928779066
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 53570,
@@ -201,7 +241,15 @@
     "originalSHA256": "4e0f697de08dee694d6654d2e47990e09efcceb56bd8ef2efdd3cc51dbcc21e2",
     "originalBytes": 4037779,
     "variantID": "met-53570-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-53570.jpg",
+    "cropNormalized": [
+      0.13163839053562135,
+      0.6424867150936039,
+      0.7660068902756111,
+      0.28725258385335417
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 53570,
@@ -235,7 +283,15 @@
     "originalSHA256": "4e0f697de08dee694d6654d2e47990e09efcceb56bd8ef2efdd3cc51dbcc21e2",
     "originalBytes": 4037779,
     "variantID": "met-53570-crop-3",
-    "cropIndex": 3
+    "cropIndex": 3,
+    "originalFile": "met-53570.jpg",
+    "cropNormalized": [
+      0.12801449557982322,
+      0.35987470748829953,
+      0.7561102444097763,
+      0.2835413416536661
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 931206,
@@ -269,7 +325,15 @@
     "originalSHA256": "88f7b62598b41bbda85617698d36947984d9e401f1c3efec851e9e3190649e1a",
     "originalBytes": 500408,
     "variantID": "met-931206-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-931206.jpg",
+    "cropNormalized": [
+      0.25801949786324757,
+      0.20827537897113338,
+      0.15552216880341893,
+      0.5868761086921469
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 931206,
@@ -303,7 +367,15 @@
     "originalSHA256": "88f7b62598b41bbda85617698d36947984d9e401f1c3efec851e9e3190649e1a",
     "originalBytes": 500408,
     "variantID": "met-931206-crop-3",
-    "cropIndex": 3
+    "cropIndex": 3,
+    "originalFile": "met-931206.jpg",
+    "cropNormalized": [
+      0.828902911324786,
+      0.19340418884050917,
+      0.15840678418803442,
+      0.5977614497661676
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51664,
@@ -337,7 +409,15 @@
     "originalSHA256": "344957355dda84e0b8eaa9227d97db88328ed482e546814eaa61e5f617eca754",
     "originalBytes": 3438756,
     "variantID": "met-51664-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51664.jpg",
+    "cropNormalized": [
+      0.1606107703049114,
+      0.5042779836193448,
+      0.6512922881745337,
+      0.3298069422776908
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36093,
@@ -371,7 +451,15 @@
     "originalSHA256": "881266528abf2611c88e509a85448dc2158b928b10d41d103473ad735c892040",
     "originalBytes": 2147013,
     "variantID": "met-36093-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36093.jpg",
+    "cropNormalized": [
+      0.17742475942729455,
+      0.021999317472698808,
+      0.6817956622573912,
+      0.22551433307332303
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36093,
@@ -405,7 +493,15 @@
     "originalSHA256": "881266528abf2611c88e509a85448dc2158b928b10d41d103473ad735c892040",
     "originalBytes": 2147013,
     "variantID": "met-36093-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36093.jpg",
+    "cropNormalized": [
+      0.14035582810637737,
+      0.3810421948127925,
+      0.7192883437872453,
+      0.23791561037441497
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36093,
@@ -439,7 +535,15 @@
     "originalSHA256": "881266528abf2611c88e509a85448dc2158b928b10d41d103473ad735c892040",
     "originalBytes": 2147013,
     "variantID": "met-36093-crop-3",
-    "cropIndex": 3
+    "cropIndex": 3,
+    "originalFile": "met-36093.jpg",
+    "cropNormalized": [
+      0.15521472130236133,
+      0.6044388650546023,
+      0.7071838269493514,
+      0.23391185647425905
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51858,
@@ -473,7 +577,15 @@
     "originalSHA256": "29a94a1646bba06e2ae68288d503032b183ae577b91d97618e4bb942333c7617",
     "originalBytes": 226862,
     "variantID": "met-51858-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51858.jpg",
+    "cropNormalized": [
+      0.012093765000599888,
+      0.09145256435257401,
+      0.9767687582503303,
+      0.7469408151326055
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51648,
@@ -507,7 +619,15 @@
     "originalSHA256": "94be29d6cb5702412c3bea127e02febb04af77841cf4476e1cfde27e5294c7ad",
     "originalBytes": 5030293,
     "variantID": "met-51648-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51648.jpg",
+    "cropNormalized": [
+      0.187654485793166,
+      0.049184623634945634,
+      0.634542549083937,
+      0.22177262090483602
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51607,
@@ -541,7 +661,15 @@
     "originalSHA256": "58ba5718544f3d2331a1734f0b7b91b50b329034ed00ee5146a9b109ee02be07",
     "originalBytes": 3224941,
     "variantID": "met-51607-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51607.jpg",
+    "cropNormalized": [
+      0.01875593873480291,
+      0.302932429797192,
+      0.9541933920359691,
+      0.6603695397815912
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51640,
@@ -575,7 +703,15 @@
     "originalSHA256": "f78410722509f50fbcb7190a1a793acc5690c918f44466f7878793bfaa2423cf",
     "originalBytes": 256878,
     "variantID": "met-51640-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51640.jpg",
+    "cropNormalized": [
+      0,
+      0.027230648989182208,
+      0.8303007688942728,
+      0.9727693510108177
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36053,
@@ -609,7 +745,15 @@
     "originalSHA256": "aab0d707fa4fa1678cdd4b350e74239714b0ac176ae35e118cdd55c077404d1b",
     "originalBytes": 3189607,
     "variantID": "met-36053-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36053.jpg",
+    "cropNormalized": [
+      0.16725100673864274,
+      0.17242955343213734,
+      0.5271863055708268,
+      0.3020305187207488
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36053,
@@ -643,7 +787,15 @@
     "originalSHA256": "aab0d707fa4fa1678cdd4b350e74239714b0ac176ae35e118cdd55c077404d1b",
     "originalBytes": 3189607,
     "variantID": "met-36053-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36053.jpg",
+    "cropNormalized": [
+      0.08212385280047789,
+      0.3590124073712949,
+      0.5413865742834908,
+      0.3101660003900155
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51602,
@@ -677,7 +829,15 @@
     "originalSHA256": "f3df90b7bbc996d211118f65c14c5180651fc83a8c55acd2615fe0c6e6ee6d11",
     "originalBytes": 2157098,
     "variantID": "met-51602-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51602.jpg",
+    "cropNormalized": [
+      0.17215510787697685,
+      0.224191936427457,
+      0.6765726901558077,
+      0.5421582488299532
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 49451,
@@ -711,7 +871,15 @@
     "originalSHA256": "be00d7df7abf9e5271afc1b81931e2cd128e68a207757446918f9d444f1e8c88",
     "originalBytes": 1387843,
     "variantID": "met-49451-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-49451.jpg",
+    "cropNormalized": [
+      0,
+      0.27184392063182533,
+      0.6556221828758574,
+      0.1287478061622465
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 49455,
@@ -745,7 +913,15 @@
     "originalSHA256": "97592165febedc9c7246381f50bc9007cff525fefa80a96b78bd749c5c6cea6c",
     "originalBytes": 2042844,
     "variantID": "met-49455-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-49455.jpg",
+    "cropNormalized": [
+      0.017607024241907198,
+      0.022069398400936028,
+      0.94322384762578,
+      0.8024022523400937
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 49134,
@@ -779,7 +955,15 @@
     "originalSHA256": "1116bdf9b17f6cfd8b3e364915d7a74512862ac430ea5e1e76a70312cd68ff94",
     "originalBytes": 2113806,
     "variantID": "met-49134-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-49134.jpg",
+    "cropNormalized": [
+      0.13357765491452994,
+      0.0631101014897312,
+      0.78408,
+      0.88
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36070,
@@ -813,7 +997,15 @@
     "originalSHA256": "28b7414872a0643e7d1239869e8df8cc072b710467c24590099b5bf15c535662",
     "originalBytes": 1275750,
     "variantID": "met-36070-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36070.jpg",
+    "cropNormalized": [
+      0.061105194668058006,
+      0.000450128681206609,
+      0.7097674418604651,
+      0.8800000000000001
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36174,
@@ -847,7 +1039,15 @@
     "originalSHA256": "f57b81c28c0277bbe70b92a678a938135cacada8c7c9cf9f7b673c7dc4e78990",
     "originalBytes": 1506927,
     "variantID": "met-36174-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36174.jpg",
+    "cropNormalized": [
+      0.21959105636952733,
+      0.47002973868954756,
+      0.5630183885041353,
+      0.11070349063962562
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36180,
@@ -881,7 +1081,15 @@
     "originalSHA256": "cbd6494524454545209e7cd24ff48c445e90b7e01436f2c852baa5729c628f6d",
     "originalBytes": 1972084,
     "variantID": "met-36180-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36180.jpg",
+    "cropNormalized": [
+      0.13903323919518046,
+      0.5437396402106084,
+      0.713141791481936,
+      0.1804248732449298
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36180,
@@ -915,7 +1123,15 @@
     "originalSHA256": "cbd6494524454545209e7cd24ff48c445e90b7e01436f2c852baa5729c628f6d",
     "originalBytes": 1972084,
     "variantID": "met-36180-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36180.jpg",
+    "cropNormalized": [
+      0.15995273951274247,
+      0.31281993467238683,
+      0.6954619834991029,
+      0.17595188182527302
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 41909,
@@ -949,7 +1165,15 @@
     "originalSHA256": "4b35d7d37d57b1350dd004840e831fa257401f0061a72b7924aff46bcbbd2769",
     "originalBytes": 2382627,
     "variantID": "met-41909-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-41909.jpg",
+    "cropNormalized": [
+      0.15363665712063374,
+      0.6271054748439938,
+      0.7327759000070068,
+      0.16111910101404062
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 41909,
@@ -983,7 +1207,15 @@
     "originalSHA256": "4b35d7d37d57b1350dd004840e831fa257401f0061a72b7924aff46bcbbd2769",
     "originalBytes": 2382627,
     "variantID": "met-41909-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-41909.jpg",
+    "cropNormalized": [
+      0.15493929592317318,
+      0.7754789879095164,
+      0.6898996824000301,
+      0.1516916926677066
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36163,
@@ -1017,7 +1249,15 @@
     "originalSHA256": "a38e98d6756726babbfcef16e7bc74b2ba449ca3aefaf772fe61801d397a61b8",
     "originalBytes": 1748715,
     "variantID": "met-36163-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36163.jpg",
+    "cropNormalized": [
+      0.17660197091113444,
+      0.22976489372074876,
+      0.6361675274464397,
+      0.128028714898596
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36177,
@@ -1051,7 +1291,15 @@
     "originalSHA256": "bfc026be6ddaeeb005754fabf53e18b99d7f242b38471d31f5d62b3583dfe447",
     "originalBytes": 1726186,
     "variantID": "met-36177-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36177.jpg",
+    "cropNormalized": [
+      0.17491764345557448,
+      0.32995319812792523,
+      0.6376486182231259,
+      0.12139235569422759
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 904732,
@@ -1085,7 +1333,15 @@
     "originalSHA256": "ee2a6a88ae646dd357459654686763d0f1f7f77f2f9d8d6674c7735f0c0f859f",
     "originalBytes": 2610376,
     "variantID": "met-904732-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-904732.jpg",
+    "cropNormalized": [
+      0.06021231666354995,
+      0.04201229719188768,
+      0.8799999999999999,
+      0.26521
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 904732,
@@ -1119,7 +1375,15 @@
     "originalSHA256": "ee2a6a88ae646dd357459654686763d0f1f7f77f2f9d8d6674c7735f0c0f859f",
     "originalBytes": 2610376,
     "variantID": "met-904732-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-904732.jpg",
+    "cropNormalized": [
+      0.05552112943082631,
+      0.32050171801872074,
+      0.8799999999999999,
+      0.26521
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 904732,
@@ -1153,7 +1417,15 @@
     "originalSHA256": "ee2a6a88ae646dd357459654686763d0f1f7f77f2f9d8d6674c7735f0c0f859f",
     "originalBytes": 2610376,
     "variantID": "met-904732-crop-3",
-    "cropIndex": 3
+    "cropIndex": 3,
+    "originalFile": "met-904732.jpg",
+    "cropNormalized": [
+      0.06781527528210214,
+      0.5430848400936036,
+      0.8799999999999999,
+      0.26521
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 41910,
@@ -1187,7 +1459,15 @@
     "originalSHA256": "355ed0de47645ec180588d48db9f131232e2047af48522b9dcc1850e6b586b52",
     "originalBytes": 1803350,
     "variantID": "met-41910-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-41910.jpg",
+    "cropNormalized": [
+      0.1888068514372374,
+      0.27865395865834636,
+      0.6624009730263688,
+      0.1187353744149766
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 49055,
@@ -1221,7 +1501,15 @@
     "originalSHA256": "8dee3e78bae1aff30952623c33cadefb84ba09a3084d4da5631ec0c0f2d8052d",
     "originalBytes": 2067160,
     "variantID": "met-49055-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-49055.jpg",
+    "cropNormalized": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "preserveFull": true
   },
   {
     "objectID": 52225,
@@ -1255,7 +1543,15 @@
     "originalSHA256": "ed2599712ca23073e25f6dd4874f9a8cbeb5905eac24b15dff27fda926f1326f",
     "originalBytes": 212876,
     "variantID": "met-52225-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-52225.jpg",
+    "cropNormalized": [
+      0.11999999999999998,
+      0.7460895383256375,
+      0.88,
+      0.20863020572002008
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 52225,
@@ -1289,7 +1585,15 @@
     "originalSHA256": "ed2599712ca23073e25f6dd4874f9a8cbeb5905eac24b15dff27fda926f1326f",
     "originalBytes": 212876,
     "variantID": "met-52225-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-52225.jpg",
+    "cropNormalized": [
+      0.009477999457279835,
+      0.11948072397306338,
+      0.88,
+      0.20863020572002008
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36186,
@@ -1323,7 +1627,15 @@
     "originalSHA256": "75ad43b8c1c3f5171aeda0f1e21bdec05927c266972033cd1f704f6bef15b59e",
     "originalBytes": 4578681,
     "variantID": "met-36186-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36186.jpg",
+    "cropNormalized": [
+      0.0054306891025639745,
+      0.21191654883493877,
+      0.77279780982906,
+      0.7610022745731758
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36192,
@@ -1357,7 +1669,15 @@
     "originalSHA256": "606ec07dd8967619b0ccb0670bde679160bbd558dae12ab8a7200b3751a0be0a",
     "originalBytes": 1703594,
     "variantID": "met-36192-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36192.jpg",
+    "cropNormalized": [
+      0.14294718885117882,
+      0.6496105937987519,
+      0.705892147619536,
+      0.1382666244149766
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36192,
@@ -1391,7 +1711,15 @@
     "originalSHA256": "606ec07dd8967619b0ccb0670bde679160bbd558dae12ab8a7200b3751a0be0a",
     "originalBytes": 1703594,
     "variantID": "met-36192-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36192.jpg",
+    "cropNormalized": [
+      0.13451593264751655,
+      0.29099429602184085,
+      0.7332392849000494,
+      0.1436232449297972
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 49454,
@@ -1425,7 +1753,15 @@
     "originalSHA256": "e3281974971481135579cbddc31a0b9ebb36004fec5aa3622a34696997445ae5",
     "originalBytes": 1898516,
     "variantID": "met-49454-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-49454.jpg",
+    "cropNormalized": [
+      0.029552143257605225,
+      0.03616175897035883,
+      0.9296776886700469,
+      0.7908785101404057
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36102,
@@ -1459,7 +1795,15 @@
     "originalSHA256": "7502101e5dfe79f3fe97e4324c84bf9e607cf36c8da5ea094294df33d016ad60",
     "originalBytes": 467395,
     "variantID": "met-36102-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36102.jpg",
+    "cropNormalized": [
+      0.11292126971223429,
+      0.16626869309847025,
+      0.88,
+      0.2973134328358209
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36102,
@@ -1493,7 +1837,15 @@
     "originalSHA256": "7502101e5dfe79f3fe97e4324c84bf9e607cf36c8da5ea094294df33d016ad60",
     "originalBytes": 467395,
     "variantID": "met-36102-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36102.jpg",
+    "cropNormalized": [
+      0,
+      0.7026865671641791,
+      0.88,
+      0.2973134328358209
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36154,
@@ -1527,7 +1879,15 @@
     "originalSHA256": "34d2dcd2817c5ad289d359cd3366705a0f8c24a0cb08cc6b2876fa2a1443c07c",
     "originalBytes": 2121402,
     "variantID": "met-36154-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36154.jpg",
+    "cropNormalized": [
+      0.034248049921996995,
+      0.06369137578003138,
+      0.9369356474258971,
+      0.77050628900156
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 44626,
@@ -1561,7 +1921,15 @@
     "originalSHA256": "a8e5b2e6d0c737d3c66be0f999e3e701bf7ee425a67677fba23ee622a9be8a1e",
     "originalBytes": 4370416,
     "variantID": "met-44626-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-44626.jpg",
+    "cropNormalized": [
+      0.20478371055183595,
+      0.6112214801092043,
+      0.5975061193059387,
+      0.21002340093603744
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 44626,
@@ -1595,7 +1963,15 @@
     "originalSHA256": "a8e5b2e6d0c737d3c66be0f999e3e701bf7ee425a67677fba23ee622a9be8a1e",
     "originalBytes": 4370416,
     "variantID": "met-44626-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-44626.jpg",
+    "cropNormalized": [
+      0.22099390732386023,
+      0.22804943447737913,
+      0.5700094646744625,
+      0.20035832683307353
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36155,
@@ -1629,7 +2005,15 @@
     "originalSHA256": "e0b1fbbde9932385d89689184588649457a513c2a537feb70e6741a3eafa3d77",
     "originalBytes": 2042177,
     "variantID": "met-36155-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-36155.jpg",
+    "cropNormalized": [
+      0.02579229088281191,
+      0.33415195982839324,
+      0.9330472065231493,
+      0.641551287051482
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 36181,
@@ -1663,7 +2047,15 @@
     "originalSHA256": "00ec5e14c7db7576423f65b83b1e17796bb77e8ffdfb4ee2b2c339b983b6af66",
     "originalBytes": 2273222,
     "variantID": "met-36181-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-36181.jpg",
+    "cropNormalized": [
+      0.0315673294900547,
+      0.03803261505460233,
+      0.9359221736056941,
+      0.7982278666146645
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 737754,
@@ -1697,7 +2089,15 @@
     "originalSHA256": "a2d776071f2f0e0833df550406b99ad3cd73be09b94fd7fc3cde916bc41756d7",
     "originalBytes": 3624178,
     "variantID": "met-737754-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-737754.jpg",
+    "cropNormalized": [
+      0.06202648105924237,
+      0.10896037746365762,
+      0.88,
+      0.6774575602052901
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 45681,
@@ -1731,7 +2131,15 @@
     "originalSHA256": "989bd5eadcef63c65b902fc9b917633bf9d5abf10ac80c5440ae29eec3c98c0b",
     "originalBytes": 2981900,
     "variantID": "met-45681-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-45681.jpg",
+    "cropNormalized": [
+      0.19552841019890707,
+      0.5637127047581904,
+      0.5439275058502353,
+      0.28994003510140476
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 51822,
@@ -1765,7 +2173,15 @@
     "originalSHA256": "5eff3b9897c913bc4bc529c57a2dacb6de87421fd01745cf0b7ad9afc23667dd",
     "originalBytes": 2900753,
     "variantID": "met-51822-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-51822.jpg",
+    "cropNormalized": [
+      0.06000000000000001,
+      0.1437235421166307,
+      0.88,
+      0.7125529157667386
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 737737,
@@ -1799,7 +2215,15 @@
     "originalSHA256": "53940ee8de77caabb00379fcd71b71f0e2009b386ba645b8bfa022c5a311d018",
     "originalBytes": 2135924,
     "variantID": "met-737737-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-737737.jpg",
+    "cropNormalized": [
+      0.2156721448913362,
+      0.3035722991419659,
+      0.5896149973422751,
+      0.13303188377535083
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 49013,
@@ -1833,7 +2257,15 @@
     "originalSHA256": "5dba1c3004baa96687fba9d26d1c39b1df2e47447104f01822bc197a6ea560ad",
     "originalBytes": 1632722,
     "variantID": "met-49013-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-49013.jpg",
+    "cropNormalized": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "preserveFull": true
   },
   {
     "objectID": 65625,
@@ -1867,7 +2299,15 @@
     "originalSHA256": "fa64f246a64b2d615726f3594ef9a9fa4473e80753e82006ea4697f2cd779cb4",
     "originalBytes": 1753034,
     "variantID": "met-65625-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-65625.jpg",
+    "cropNormalized": [
+      0.018128767500166572,
+      0.33378022620904824,
+      0.9640813690855561,
+      0.6414172191887675
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 737797,
@@ -1901,7 +2341,15 @@
     "originalSHA256": "9973f7f61bc93d5e7e4ea558aac3559a3121a614ab790da1638cbcdfce424023",
     "originalBytes": 1455730,
     "variantID": "met-737797-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-737797.jpg",
+    "cropNormalized": [
+      0.18451268110844662,
+      0.42672886602964116,
+      0.6073314074847566,
+      0.11364688962558506
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 48872,
@@ -1935,7 +2383,15 @@
     "originalSHA256": "492a6843df260e364400863ab23e2c6f6346c60cb557f8018d31e29a611f4949",
     "originalBytes": 2102394,
     "variantID": "met-48872-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-48872.jpg",
+    "cropNormalized": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "preserveFull": true
   },
   {
     "objectID": 737762,
@@ -1969,7 +2425,15 @@
     "originalSHA256": "354ff285a9ce1d27b3f7893f93a83cbf612e4b22088ac58ba2bffb64c96388f9",
     "originalBytes": 1489491,
     "variantID": "met-737762-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-737762.jpg",
+    "cropNormalized": [
+      0.19674910696279255,
+      0.31143964508580335,
+      0.6011774646320179,
+      0.10114810842433701
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 39548,
@@ -2003,7 +2467,15 @@
     "originalSHA256": "245ee31fc797a279f033de32063b2b5645671a21a10fe0d2307903d7155492ed",
     "originalBytes": 1388820,
     "variantID": "met-39548-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-39548.jpg",
+    "cropNormalized": [
+      0.13401136221860155,
+      0.6349880557722309,
+      0.7234207731884543,
+      0.21690961388455537
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 45680,
@@ -2037,7 +2509,15 @@
     "originalSHA256": "aaddb4f5b0ce7caf41af8809c6d09a2028589cda6469346c27f768b7b90287da",
     "originalBytes": 244376,
     "variantID": "met-45680-crop-1",
-    "cropIndex": 1
+    "cropIndex": 1,
+    "originalFile": "met-45680.jpg",
+    "cropNormalized": [
+      0,
+      0.10807785436708021,
+      0.7210971428571429,
+      0.88
+    ],
+    "preserveFull": false
   },
   {
     "objectID": 45680,
@@ -2071,6 +2551,14 @@
     "originalSHA256": "aaddb4f5b0ce7caf41af8809c6d09a2028589cda6469346c27f768b7b90287da",
     "originalBytes": 244376,
     "variantID": "met-45680-crop-2",
-    "cropIndex": 2
+    "cropIndex": 2,
+    "originalFile": "met-45680.jpg",
+    "cropNormalized": [
+      0.1977192475579976,
+      0.009411851151521608,
+      0.7943751526251526,
+      0.9694257441380872
+    ],
+    "preserveFull": false
   }
 ]

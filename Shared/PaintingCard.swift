@@ -2,21 +2,30 @@ import SwiftUI
 import AppKit
 import WidgetKit
 
-struct PaintingArtwork: Decodable {
+struct PaintingArtwork: Codable, Identifiable {
     let objectID: Int
     let title: String
     let artistDisplayName: String
-    let file: String
+    var file: String
     let objectURL: String
+    var variantID: String? = nil
+    var originalFile: String? = nil
+    var cropNormalized: [Double]? = nil
+    var preserveFull: Bool? = nil
+    var id: String { variantID ?? file }
 }
 
 enum PaintingLibrary {
-    static let artworks: [PaintingArtwork] = {
+    static let defaults: [PaintingArtwork] = {
         guard let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "Paintings"),
               let data = try? Data(contentsOf: url),
               let items = try? JSONDecoder().decode([PaintingArtwork].self, from: data) else { return [] }
         return items
     }()
+    static var artworks: [PaintingArtwork] {
+        let state = PersonalPaintings.read()
+        return (defaults.map { state.replacements[$0.id] ?? $0 } + state.imports).filter { !state.disabled.contains($0.id) }
+    }
     // Each selection starts a stable shuffled cycle: no adjacent repeat, no background timer.
     static func artwork(at date: Date, interval: TimeInterval, anchor: Date, startIndex: Int, items: [PaintingArtwork] = artworks) -> PaintingArtwork? {
         guard !items.isEmpty else { return nil }
@@ -39,11 +48,17 @@ enum PaintingLibrary {
     }()
     static func image(for artwork: PaintingArtwork) -> NSImage? {
         if let image = cache.object(forKey: artwork.file as NSString) { return image }
-        guard let url = Bundle.main.url(forResource: artwork.file, withExtension: nil, subdirectory: "Paintings"),
+        guard let url = fileURL(for: artwork),
               let image = NSImage(contentsOf: url) else { return nil }
         cache.setObject(image, forKey: artwork.file as NSString, cost: 960 * 480 * 4)
         return image
     }
+    static func fileURL(for artwork: PaintingArtwork) -> URL? {
+        guard PersonalPaintings.validFile(artwork.file) else { return nil }
+        let personal = PersonalPaintings.root?.appendingPathComponent(artwork.file)
+        return personal.flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil } ?? Bundle.main.url(forResource: artwork.file, withExtension: nil, subdirectory: "Paintings")
+    }
+
 }
 
 // A separate image region keeps every poem off the painting, including in dark mode.
