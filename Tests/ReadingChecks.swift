@@ -59,7 +59,7 @@ import Foundation
   let saved = ReadingStore(defaults: defaults, fullPoems: texts, collections: tags)
   precondition(saved.collection == "唐诗三百首")
   filtered.showCollections = false
-  precondition(filtered.collection.isEmpty && filtered.poems().count == 1000)
+  precondition(filtered.collection.isEmpty && filtered.poems().count == Poetry.poems.count)
   let untagged = Poetry.poems.first { tags[$0.id] == nil }!
   precondition(filtered.collections(for: untagged).isEmpty && filtered.poems().contains(untagged))
   filtered.showCollections = true
@@ -105,6 +105,6 @@ import Foundation
   print("PASS: 2000 clause endings; punctuation and notes preserved; typography settings persist")
   print("PASS: source collections; combined author filter; scoped random and ordered navigation; small/empty pools; hidden filter reset; untagged inclusion")
   print("PASS: random avoids recent five; persisted history and settings; ordered navigation; stable unique widget shuffle")
-  print("PASS: 1000 detail links and full texts; persisted favorites; reading history; invalid routes; complete copy text")
+  print("PASS: all detail links and full texts; persisted favorites; reading history; invalid routes; complete copy text")
  }
 }

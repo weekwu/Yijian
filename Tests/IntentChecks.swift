@@ -1,6 +1,15 @@
 import Foundation
 @main struct IntentChecks {
     static func main() async throws {
+        for accent in PoetryAccent.allCases {
+            precondition(PoetryAccent.caseDisplayRepresentations[accent] != nil)
+            let configuration = PoetryConfiguration()
+            configuration.accent = accent
+            configuration.highlightEndings = true
+            precondition(configuration.accent == accent && configuration.highlightEndings)
+        }
+        for font in PoetryFont.allCases { precondition(PoetryFont.caseDisplayRepresentations[font] != nil) }
+        for frequency in RotationFrequency.allCases { precondition(RotationFrequency.caseDisplayRepresentations[frequency] != nil) }
         let key = "verification.selection"
         defer { UserDefaults.standard.removeObject(forKey: key) }
         precondition(NextPoemIntent.openAppWhenRun == false)

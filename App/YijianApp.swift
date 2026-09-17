@@ -2,6 +2,7 @@ import SwiftUI
 import WidgetKit
 import AppKit
 import UniformTypeIdentifiers
+import OSLog
 
 private typealias ViewState<Value> = SwiftUI.State<Value>
 
@@ -16,6 +17,19 @@ struct YijianApp: App {
                         NSApplication.shared.applicationIconImage = icon
                     }
                     WidgetCenter.shared.reloadAllTimelines()
+                    #if DEBUG
+                    WidgetCenter.shared.getCurrentConfigurations { result in
+                        switch result {
+                        case .success(let widgets):
+                            for widget in widgets {
+                                let configuration = widget.widgetConfigurationIntent(of: PoetryConfiguration.self)
+                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
+                            }
+                        case .failure:
+                            Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("widget configuration query failed")
+                        }
+                    }
+                    #endif
                 }
                 .onOpenURL { url in
                     reading.open(url)
@@ -37,7 +51,7 @@ struct ReadingView: View {
         NavigationSplitView {
             VStack(spacing: 12) {
                 Picker("诗库范围", selection: $favoritesOnly) {
-                    Text("全部诗词").tag(false)
+                    Text("全部作品").tag(false)
                     Text("收藏").tag(true)
                 }.pickerStyle(.segmented).padding(.horizontal, 12)
                 if store.showCollections {
@@ -65,11 +79,11 @@ struct ReadingView: View {
                         .tag(poem.id)
                     }
                 }.listStyle(.sidebar)
-                Text("\(poems.count) 首").font(.caption).foregroundStyle(.secondary).padding(.bottom, 10)
+                Text("\(poems.count) 篇").font(.caption).foregroundStyle(.secondary).padding(.bottom, 10)
             }
             .padding(.top, 12)
             .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
-            .searchable(text: $query, prompt: "诗名、作者或全文")
+            .searchable(text: $query, prompt: "篇名、作者或全文")
         } detail: {
             VStack(spacing: 0) {
                 ScrollView {
@@ -109,7 +123,7 @@ struct ReadingView: View {
                         copied = true
                     }
                 }.buttonStyle(.borderless).padding(18)
-                Link("上网搜索这首诗", destination: store.poem.searchURL)
+                Link("上网搜索这篇作品", destination: store.poem.searchURL)
                     .font(.system(size: 12)).padding(.bottom, 18)
             }.background(.ultraThinMaterial)
         }
@@ -184,7 +198,7 @@ struct ReadingSettings: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("桌面小组件") {
-                Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章和详情入口。各卡片单独设置。")
+                Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章和详情入口。各卡片单独设置，App 内的配色不会同步改变桌面卡片。如果旧卡片的设置不生效，可重新添加一张检查。")
                     .foregroundStyle(.secondary)
             }
         }
