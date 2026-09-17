@@ -58,7 +58,7 @@ struct PoetryProvider: AppIntentTimelineProvider {
     }
     func snapshot(for configuration: PoetryConfiguration, in context: Context) async -> PoetryEntry {
         #if DEBUG
-        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("configuration accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
+        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
         #endif
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
@@ -67,15 +67,17 @@ struct PoetryProvider: AppIntentTimelineProvider {
     }
     func timeline(for configuration: PoetryConfiguration, in context: Context) async -> Timeline<PoetryEntry> {
         #if DEBUG
-        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("configuration accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
+        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
         #endif
+        return Timeline(entries: entries(starting: .now, configuration: configuration), policy: .atEnd)
+    }
+    // One path builds live and future entries, keeping appearance attached to every date.
+    func entries(starting date: Date, configuration: PoetryConfiguration) -> [PoetryEntry] {
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
-        let interval = configuration.frequency.seconds
-        let entries = Poetry.dates(starting: .now, interval: interval, anchor: selection.anchor).map {
+        return Poetry.dates(starting: date, interval: configuration.frequency.seconds, anchor: selection.anchor).map {
             PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch)
         }
-        return Timeline(entries: entries, policy: .atEnd)
     }
     private func selectedPoem(at date: Date, configuration: PoetryConfiguration, selection: Selection) -> Poem {
         if configuration.randomOrder {

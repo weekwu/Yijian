@@ -1507,22 +1507,43 @@ enum RotationFrequency: String, AppEnum {
     }
 }
 
-extension PoetryFont: AppEnum {
+// Keep the WidgetKit wire types separate from the app's persisted domain choices.
+// Direct AppEnum declarations let metadata extraction and runtime case lookup agree.
+enum WidgetFontChoice: Int, AppEnum {
+    case songti = 0
+    case hiragino = 1
+    case system = 2
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "诗词字体"
-    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.songti: "宋体", .hiragino: "冬青黑体", .system: "系统黑体"]
+    static var caseDisplayRepresentations: [WidgetFontChoice: DisplayRepresentation] = [
+        .songti: "宋体", .hiragino: "冬青黑体", .system: "系统黑体"
+    ]
+    var font: PoetryFont {
+        switch self { case .songti: .songti; case .hiragino: .hiragino; case .system: .system }
+    }
 }
-extension PoetryAccent: AppEnum {
+
+enum WidgetAccentChoice: Int, AppEnum {
+    case vermilion = 0
+    case rose = 1
+    case ochre = 2
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "句末颜色"
-    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.vermilion: "朱红", .rose: "胭脂", .ochre: "赭金"]
+    static var caseDisplayRepresentations: [WidgetAccentChoice: DisplayRepresentation] = [
+        .vermilion: "朱红", .rose: "胭脂", .ochre: "赭金"
+    ]
+    var accent: PoetryAccent {
+        switch self { case .vermilion: .vermilion; case .rose: .rose; case .ochre: .ochre }
+    }
 }
 
 struct PoetryConfiguration: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "一笺设置"
     static var description = IntentDescription("选择自动轮换频率。轻点诗笺可立即换一首。")
-    static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$frequency; \.$randomOrder; \.$poetryFont; \.$highlightEndings; \.$accent; \.$showSeal; \.$showSearch } }
-    @Parameter(title: "诗词字体", default: .songti) var poetryFont: PoetryFont
+    static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$frequency; \.$randomOrder; \.$fontChoice; \.$highlightEndings; \.$endingColor; \.$showSeal; \.$showSearch } }
+    @Parameter(title: "诗词字体", default: .songti) var fontChoice: WidgetFontChoice
+    var poetryFont: PoetryFont { fontChoice.font }
     @Parameter(title: "句末点色", default: false) var highlightEndings: Bool
-    @Parameter(title: "句末颜色", default: .vermilion) var accent: PoetryAccent
+    @Parameter(title: "句末颜色", default: .vermilion) var endingColor: WidgetAccentChoice
+    var accent: PoetryAccent { endingColor.accent }
     @Parameter(title: "轮换频率", default: .threeHours) var frequency: RotationFrequency
     @Parameter(title: "随机换诗", default: true) var randomOrder: Bool
     @Parameter(title: "显示印章", default: false) var showSeal: Bool

@@ -1,15 +1,34 @@
 import Foundation
 @main struct IntentChecks {
     static func main() async throws {
-        for accent in PoetryAccent.allCases {
-            precondition(PoetryAccent.caseDisplayRepresentations[accent] != nil)
+        for accent in WidgetAccentChoice.allCases {
+            precondition(WidgetAccentChoice.caseDisplayRepresentations[accent] != nil)
             let configuration = PoetryConfiguration()
-            configuration.accent = accent
+            configuration.endingColor = accent
             configuration.highlightEndings = true
-            precondition(configuration.accent == accent && configuration.highlightEndings)
+            precondition(configuration.accent == accent.accent && configuration.highlightEndings)
         }
-        for font in PoetryFont.allCases { precondition(PoetryFont.caseDisplayRepresentations[font] != nil) }
+        for font in WidgetFontChoice.allCases {
+            precondition(WidgetFontChoice.caseDisplayRepresentations[font] != nil)
+            let configuration = PoetryConfiguration()
+            configuration.fontChoice = font
+            precondition(configuration.poetryFont == font.font)
+        }
         for frequency in RotationFrequency.allCases { precondition(RotationFrequency.caseDisplayRepresentations[frequency] != nil) }
+        for ink in [false, true] {
+            for font in WidgetFontChoice.allCases {
+                for accent in WidgetAccentChoice.allCases {
+                    let configuration = PoetryConfiguration()
+                    configuration.fontChoice = font
+                    configuration.endingColor = accent
+                    configuration.highlightEndings = true
+                    let entries = PoetryProvider(ink: ink).entries(starting: Date(timeIntervalSince1970: 12345), configuration: configuration)
+                    precondition(entries.count == 9)
+                    precondition(entries.allSatisfy { $0.poetryFont == font.font && $0.accent == accent.accent && $0.highlightEndings })
+                }
+            }
+        }
+        print("PASS: 18 appearance combinations survive all 9 actual provider timeline entries")
         let key = "verification.selection"
         defer { UserDefaults.standard.removeObject(forKey: key) }
         precondition(NextPoemIntent.openAppWhenRun == false)
