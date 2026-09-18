@@ -76,8 +76,10 @@ struct PoetryProvider: AppIntentTimelineProvider {
     func entries(starting date: Date, configuration: PoetryConfiguration) -> [PoetryEntry] {
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
+        // Read user library once per request; entries retain metadata only.
+        let artworks = configuration.showPainting ? PaintingLibrary.artworks : []
         return Poetry.dates(starting: date, interval: configuration.frequency.seconds, anchor: selection.anchor).map {
-            PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch, artwork: configuration.showPainting ? PaintingLibrary.artwork(at: $0, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index) : nil)
+            PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch, artwork: configuration.showPainting ? PaintingLibrary.artwork(at: $0, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index, items: artworks) : nil)
         }
     }
     private func selectedPoem(at date: Date, configuration: PoetryConfiguration, selection: Selection) -> Poem {

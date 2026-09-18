@@ -84,7 +84,12 @@ enum ArtProcessing {
         let accessed = url.startAccessingSecurityScopedResource();defer { if accessed { url.stopAccessingSecurityScopedResource() } }
         do {
             guard let root = PersonalPaintings.root else { throw artError("画库共享目录不可用。") }
-            let data = try await Task.detached { try Data(contentsOf: url,options: .mappedIfSafe) }.value;guard data.count <= 50*1024*1024 else { throw artError("请选择小于 50 MB 的图片。") }
+            let limit = 50 * 1024 * 1024
+            guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size <= limit else {
+                throw artError("请选择小于 50 MB 的图片。")
+            }
+            let data = try await Task.detached { try Data(contentsOf: url, options: .mappedIfSafe) }.value
+            guard data.count <= limit else { throw artError("请选择小于 50 MB 的图片。") }
             let image = try await Task.detached { try ArtProcessing.decode(url) }.value;let id = "personal-"+UUID().uuidString, original = id+"."+url.pathExtension
             let dir = root.appendingPathComponent("Originals");try FileManager.default.createDirectory(at: dir,withIntermediateDirectories: true);try data.write(to: dir.appendingPathComponent(original),options: .atomic)
             let crop = ArtProcessing.initial(image), file = id+".jpg";let jpeg = try await Task.detached { try ArtProcessing.jpeg(image,crop: crop,full: false) }.value;try jpeg.write(to: root.appendingPathComponent(file),options: .atomic)
@@ -92,6 +97,7 @@ enum ArtProcessing {
         } catch { message = error.localizedDescription }
     }
     func save(_ art: PaintingArtwork, image: CGImage, crop: [Double], full: Bool, asNew: Bool) async {
+        guard !busy else { return }
         guard let root = PersonalPaintings.root else { message = "共享目录不可用，未保存。";return }
         busy = true;defer { busy = false }
         do {
@@ -155,7 +161,7 @@ struct ArtEditor: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading,spacing: 18) {
-                HStack { VStack(alignment: .leading) { Text(art.title).font(.title2);Text(art.artistDisplayName).foregroundStyle(.secondary) };Spacer();Button(store.state.disabled.contains(art.id) ? "启用轮换" : "停用此构图") { store.toggle(art) } }
+                HStack { VStack(alignment: .leading) { Text(art.title).font(.title2);Text(art.artistDisplayName).foregroundStyle(.secondary) };Spacer();Button(store.state.disabled.contains(art.id) ? "启用轮换" : "停用此构图") { store.toggle(art) }.disabled(store.busy) }
                 HStack(alignment: .top,spacing: 18) {
                     VStack(alignment: .leading) {
                         Text("当前成品").font(.caption).foregroundStyle(.secondary)
@@ -201,8 +207,12 @@ struct ArtEditor: View {
         .task {
             guard let url = store.originalURL(art) else { error = "原图不可用，当前成品仍可停用。";return }
             do {
-                original = try await Task.detached { try ArtProcessing.decode(url) }.value
+                let decoded = try await Task.detached { try ArtProcessing.decode(url) }.value
+                try Task.checkCancellation()
+                original = decoded
                 if let original { let c = art.cropNormalized ?? ArtProcessing.initial(original);width = c[2];cx = c[0]+c[2]/2;cy = c[1]+c[3]/2;full = art.preserveFull ?? false }
+            } catch is CancellationError {
+                // Changing selection cancels this view; never publish its obsolete image.
             } catch { self.error = error.localizedDescription }
         }
     }
@@ -235,10 +245,13 @@ private struct ArtThumbnail: View {
             else { Rectangle().fill(.quaternary) }
         }.task(id: art.file) {
             guard let url = PaintingLibrary.fileURL(for: art) else { return }
-            thumbnail = await Task.detached {
+            thumbnail = nil
+            let decoded = await Task.detached {
                 guard let source = CGImageSourceCreateWithURL(url as CFURL,nil) else { return nil as CGImage? }
                 return CGImageSourceCreateThumbnailAtIndex(source,0,[kCGImageSourceCreateThumbnailFromImageAlways: true,kCGImageSourceThumbnailMaxPixelSize: 136] as CFDictionary)
             }.value
+            guard !Task.isCancelled else { return }
+            thumbnail = decoded
         }
     }
 }
