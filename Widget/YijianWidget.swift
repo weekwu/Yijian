@@ -58,6 +58,9 @@ struct PoetryProvider: AppIntentTimelineProvider {
         PoetryEntry(date: .now, poem: Poetry.poems[0], key: "preview")
     }
     func snapshot(for configuration: PoetryConfiguration, in context: Context) async -> PoetryEntry {
+        #if DEBUG
+        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("build16 inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
+        #endif
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
         let date = Date()
@@ -65,7 +68,7 @@ struct PoetryProvider: AppIntentTimelineProvider {
     }
     func timeline(for configuration: PoetryConfiguration, in context: Context) async -> Timeline<PoetryEntry> {
         #if DEBUG
-        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
+        Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("build16 inputFont=\(configuration.fontChoice ?? "unset", privacy: .public) inputColor=\(configuration.endingColor ?? "unset", privacy: .public) configuration font=\(configuration.poetryFont.rawValue, privacy: .public) accent=\(configuration.accent.rawValue, privacy: .public) highlight=\(configuration.highlightEndings, privacy: .public)")
         #endif
         return Timeline(entries: entries(starting: .now, configuration: configuration), policy: .atEnd)
     }
@@ -73,10 +76,8 @@ struct PoetryProvider: AppIntentTimelineProvider {
     func entries(starting date: Date, configuration: PoetryConfiguration) -> [PoetryEntry] {
         let key = storageKey(configuration)
         let selection = Selection.load(key: key)
-        // One immutable library snapshot per timeline; future entries hold metadata, not images.
-        let artworks = configuration.showPainting ? PaintingLibrary.artworks : []
         return Poetry.dates(starting: date, interval: configuration.frequency.seconds, anchor: selection.anchor).map {
-            PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch, artwork: configuration.showPainting ? PaintingLibrary.artwork(at: $0, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index, items: artworks) : nil)
+            PoetryEntry(date: $0, poem: selectedPoem(at: $0, configuration: configuration, selection: selection), key: key, poetryFont: configuration.poetryFont, highlightEndings: configuration.highlightEndings, accent: configuration.accent, randomOrder: configuration.randomOrder, showSeal: configuration.showSeal, showSearch: configuration.showSearch, artwork: configuration.showPainting ? PaintingLibrary.artwork(at: $0, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index) : nil)
         }
     }
     private func selectedPoem(at date: Date, configuration: PoetryConfiguration, selection: Selection) -> Poem {
@@ -97,6 +98,9 @@ struct PoetryWidgetView: View {
     @Environment(\.widgetRenderingMode) private var renderingMode
     private var paintingMode: Bool { family == .systemLarge && entry.artwork != nil }
     var body: some View {
+        #if DEBUG
+        let _ = Logger(subsystem: "com.example.yijian.widget", category: "Appearance").notice("render accent=\(entry.accent.rawValue, privacy: .public) mode=\(String(describing: renderingMode), privacy: .public)")
+        #endif
         Button(intent: NextPoemIntent(key: entry.key, nextIndex: entry.nextIndex)) {
             Group {
                 if paintingMode, let artwork = entry.artwork {
