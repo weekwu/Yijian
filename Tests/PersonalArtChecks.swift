@@ -21,6 +21,14 @@ import ImageIO
             precondition(result.width == 960 && result.height == 480)
         }
         do { _ = try ArtProcessing.jpeg(image,crop: [0.9,0,1,1],full: false);fatalError("invalid crop accepted") } catch { }
+        let anchor = Date(timeIntervalSince1970: 1_700_000_000)
+        let artworks = [a] + loaded.imports
+        let cycle = (0..<12).compactMap {
+            PaintingLibrary.artwork(at: anchor.addingTimeInterval(Double($0) * 3600), interval: 3600, anchor: anchor, startIndex: 0, items: artworks)?.id
+        }
+        precondition(cycle.count == 12 && zip(cycle, cycle.dropFirst()).allSatisfy { $0 != $1 })
+        precondition(PaintingLibrary.artwork(at: anchor, interval: 3600, anchor: anchor, startIndex: 0, items: []) == nil)
+        precondition(PaintingLibrary.artwork(at: anchor, interval: 3600, anchor: anchor, startIndex: 0, items: [a])?.id == a.id)
         print("PASS: personal library persistence, disabled/restored data, source retention, paths, fixed-ratio crop, JPEG dimensions and invalid bounds")
     }
 }

@@ -6,7 +6,7 @@ if [ -d /Applications/Xcode.app/Contents/Developer ]; then
 fi
 check_dir="$(mktemp -d)"
 trap 'rm -rf "$check_dir"' EXIT
-for config in App/Info.plist Widget/Info.plist App/Yijian.entitlements Widget/YijianWidget.entitlements Yijian.xcodeproj/project.pbxproj; do
+for config in App/Info.plist Widget/Info.plist App/Yijian.entitlements Widget/YijianWidget.entitlements App/YijianDebug.entitlements Widget/YijianWidgetDebug.entitlements Yijian.xcodeproj/project.pbxproj; do
     plutil -lint "$config"
 done
 xcrun swiftc -module-cache-path "$check_dir/cache" Shared/Poem.swift Tests/RotationChecks.swift -o "$check_dir/rotation"

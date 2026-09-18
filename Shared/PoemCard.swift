@@ -121,6 +121,11 @@ struct PoetryText: View {
     var nativeRuns = false
     @Environment(\.colorScheme) private var scheme
     var body: some View {
+        (nativeRuns ? nativeText : attributedText)
+            .id("\(accent.rawValue)-\(highlight)-\(ink)-\(scheme == .dark)")
+    }
+    // Build only the representation used by this view. Widgets keep native color runs.
+    private var attributedText: Text {
         var attributed = AttributedString(text)
         if highlight {
             let offsets = PoetryEndings.offsets(in: text)
@@ -130,8 +135,7 @@ struct PoetryText: View {
                 attributed[start..<end].foregroundColor = accent.color(dark: ink || scheme == .dark)
             }
         }
-        return (nativeRuns ? nativeText : Text(attributed))
-            .id("\(accent.rawValue)-\(highlight)-\(ink)-\(scheme == .dark)")
+        return Text(attributed)
     }
     // Use explicit native Text color runs for the widget archive, instead of attributed-color runs.
     private var nativeText: Text {
