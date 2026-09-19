@@ -1,6 +1,18 @@
 import Foundation
 import Combine
 
+enum AppAppearance: String, CaseIterable, Identifiable {
+    case system, light, dark
+    var id: String { rawValue }
+    var name: String {
+        switch self {
+        case .system: "跟随系统"
+        case .light: "浅色"
+        case .dark: "深色"
+        }
+    }
+}
+
 // Favorites and navigation stay in the host app sandbox, without a background service.
 final class ReadingStore: ObservableObject {
     @Published private(set) var poem: Poem
@@ -17,6 +29,7 @@ final class ReadingStore: ObservableObject {
     @Published var poetryFont: PoetryFont { didSet { defaults.set(poetryFont.rawValue, forKey: "poetryFont") } }
     @Published var highlightEndings: Bool { didSet { defaults.set(highlightEndings, forKey: "highlightEndings") } }
     @Published var accent: PoetryAccent { didSet { defaults.set(accent.rawValue, forKey: "poetryAccent") } }
+    @Published var appearance: AppAppearance { didSet { defaults.set(appearance.rawValue, forKey: "appAppearance") } }
     private let tags: [String: [String]]
     private let defaults: UserDefaults
     private let fullPoems: [String: String]
@@ -25,6 +38,7 @@ final class ReadingStore: ObservableObject {
         poetryFont = PoetryFont(rawValue: defaults.string(forKey: "poetryFont") ?? "") ?? .songti
         highlightEndings = defaults.bool(forKey: "highlightEndings")
         accent = PoetryAccent(rawValue: defaults.string(forKey: "poetryAccent") ?? "") ?? .vermilion
+        appearance = AppAppearance(rawValue: defaults.string(forKey: "appAppearance") ?? "") ?? .system
         let loadedTags: [String:[String]]
         if let collections { loadedTags = collections }
         else if let url = Bundle.main.url(forResource: "PoemCollections", withExtension: "json"),

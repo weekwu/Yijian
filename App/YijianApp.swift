@@ -6,12 +6,23 @@ import OSLog
 
 private typealias ViewState<Value> = SwiftUI.State<Value>
 
+private extension AppAppearance {
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
+
 @main
 struct YijianApp: App {
     @StateObject private var reading = ReadingStore()
     var body: some Scene {
         WindowGroup("一笺") {
             ReadingView(store: reading)
+                .preferredColorScheme(reading.appearance.colorScheme)
                 .onAppear {
                     if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"), let icon = NSImage(contentsOf: url) {
                         NSApplication.shared.applicationIconImage = icon
@@ -23,7 +34,7 @@ struct YijianApp: App {
                         case .success(let widgets):
                             for widget in widgets {
                                 let configuration = widget.widgetConfigurationIntent(of: PoetryConfiguration.self)
-                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) font=\(configuration?.poetryFont.rawValue ?? "missing", privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
+                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) instance=\(configuration?.stableInstanceID ?? "missing", privacy: .public) font=\(configuration?.poetryFont.rawValue ?? "missing", privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
                             }
                         case .failure:
                             Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("widget configuration query failed")
@@ -37,8 +48,12 @@ struct YijianApp: App {
                 }
         }
         .defaultSize(width: 800, height: 620)
-        Window("画库", id: "paintings") { ArtLibraryView() }.defaultSize(width: 1000, height: 780)
-        Settings { ReadingSettings(store: reading) }
+        Window("画库", id: "paintings") {
+            ArtLibraryView().preferredColorScheme(reading.appearance.colorScheme)
+        }.defaultSize(width: 1000, height: 780)
+        Settings {
+            ReadingSettings(store: reading).preferredColorScheme(reading.appearance.colorScheme)
+        }
     }
 }
 
@@ -156,6 +171,16 @@ struct ReadingSettings: View {
     private func report(_ message: String) { notice = message; showNotice = true }
     var body: some View {
         Form {
+            Section("外观") {
+                Picker("App 外观", selection: $store.appearance) {
+                    ForEach(AppAppearance.allCases) { appearance in
+                        Text(appearance.name).tag(appearance)
+                    }
+                }
+                .pickerStyle(.segmented)
+                Text("控制一笺 App、设置和画库窗口；桌面小组件仍按各自样式显示。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("画库") {
                 Button("管理画作与导入图片", systemImage: "photo.on.rectangle") { openWindow(id: "paintings") }
             }

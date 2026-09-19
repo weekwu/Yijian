@@ -25,8 +25,8 @@ struct NextPoemIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         let selection = Selection(anchor: .now, index: nextIndex % Poetry.poems.count)
         UserDefaults.standard.set(try JSONEncoder().encode(selection), forKey: key)
-        // Button intents also trigger a system timeline reload after completion.
-        WidgetCenter.shared.reloadAllTimelines()
+        // WidgetKit refreshes the card that invoked this interactive intent. Avoid a
+        // global reload here: it needlessly wakes and redraws every other card.
         return .result()
     }
 }
@@ -89,7 +89,7 @@ struct PoetryProvider: AppIntentTimelineProvider {
         return Poetry.poem(at: date, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index)
     }
     private func storageKey(_ configuration: PoetryConfiguration) -> String {
-        "selection.\(ink ? "ink" : "glass").\(configuration.frequency.rawValue).\(configuration.randomOrder ? "random" : "ordered")"
+        "selection.v2.\(configuration.stableInstanceID)"
     }
 }
 

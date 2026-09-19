@@ -1,6 +1,13 @@
 import Foundation
 @main struct IntentChecks {
     static func main() async throws {
+        let firstInstance = PoetryConfiguration()
+        let secondInstance = PoetryConfiguration()
+        precondition(firstInstance.stableInstanceID != secondInstance.stableInstanceID)
+        let firstEntries = PoetryProvider(ink: false).entries(starting: Date(timeIntervalSince1970: 12_345), configuration: firstInstance)
+        let secondEntries = PoetryProvider(ink: false).entries(starting: Date(timeIntervalSince1970: 12_345), configuration: secondInstance)
+        precondition(firstEntries.first?.key != secondEntries.first?.key)
+
         let fontOptions = try await WidgetFontOptions().results()
         let accentOptions = try await WidgetAccentOptions().results()
         precondition(fontOptions == PoetryFont.allCases.map(\.name))
@@ -38,7 +45,7 @@ import Foundation
                 }
             }
         }
-        print("PASS: string option providers and 18 timeline combinations; does NOT verify OS configuration archive decoding")
+        print("PASS: independent widget instance keys, string option providers and 18 timeline combinations; does NOT verify OS configuration archive decoding")
         let paintings = (0..<50).map { PaintingArtwork(objectID: $0, title: "test", artistDisplayName: "test", file: "test.jpg", objectURL: "https://example.invalid") }
         let anchor = Date(timeIntervalSince1970: 123456)
         let cycle = (0..<50).map { PaintingLibrary.artwork(at: anchor.addingTimeInterval(Double($0) * 3600), interval: 3600, anchor: anchor, startIndex: 17, items: paintings)!.objectID }

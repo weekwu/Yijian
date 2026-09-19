@@ -10,6 +10,9 @@ import Foundation
    precondition(!(texts[poem.id] ?? "").isEmpty)
   }
   let store = ReadingStore(defaults: defaults, fullPoems: texts)
+  precondition(store.appearance == .system)
+  store.appearance = .dark
+  precondition(ReadingStore(defaults: defaults, fullPoems: texts).appearance == .dark)
   let initial = store.poem
   store.open(Poetry.poems[12].detailURL)
   precondition(store.poem == Poetry.poems[12])
@@ -104,7 +107,7 @@ import Foundation
   print("PASS: full-text-only query; backup round trip; merge and deduplication; invalid/version/size rejection; unknown record preservation")
   print("PASS: 2000 clause endings; punctuation and notes preserved; typography settings persist")
   print("PASS: source collections; combined author filter; scoped random and ordered navigation; small/empty pools; hidden filter reset; untagged inclusion")
-  print("PASS: random avoids recent five; persisted history and settings; ordered navigation; stable unique widget shuffle")
+  print("PASS: random avoids recent five; persisted history, appearance and settings; ordered navigation; stable unique widget shuffle")
   print("PASS: all detail links and full texts; persisted favorites; reading history; invalid routes; complete copy text")
  }
 }
