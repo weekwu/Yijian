@@ -4,9 +4,16 @@ import Foundation
         let firstInstance = PoetryConfiguration()
         let secondInstance = PoetryConfiguration()
         precondition(firstInstance.stableInstanceID != secondInstance.stableInstanceID)
+        firstInstance.instanceID = "first-card"
+        secondInstance.instanceID = "second-card"
+        defer {
+            UserDefaults.standard.removeObject(forKey: "selection.v2.first-card")
+            UserDefaults.standard.removeObject(forKey: "selection.v2.second-card")
+        }
         let firstEntries = PoetryProvider(ink: false).entries(starting: Date(timeIntervalSince1970: 12_345), configuration: firstInstance)
         let secondEntries = PoetryProvider(ink: false).entries(starting: Date(timeIntervalSince1970: 12_345), configuration: secondInstance)
         precondition(firstEntries.first?.key != secondEntries.first?.key)
+        precondition(firstEntries.first?.poem != secondEntries.first?.poem)
 
         let fontOptions = try await WidgetFontOptions().results()
         let accentOptions = try await WidgetAccentOptions().results()

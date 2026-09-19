@@ -9,9 +9,24 @@ struct Selection: Codable {
     static func load(key: String) -> Selection {
         guard let data = UserDefaults.standard.data(forKey: key),
               let selection = try? JSONDecoder().decode(Selection.self, from: data) else {
-            return Selection(anchor: Date(timeIntervalSince1970: 0), index: 0)
+            let selection = Selection(anchor: .now, index: initialIndex(for: key))
+            if let data = try? JSONEncoder().encode(selection) {
+                UserDefaults.standard.set(data, forKey: key)
+            }
+            return selection
         }
         return selection
+    }
+
+    // Swift's Hasher changes between processes. FNV-1a gives a small, stable seed so
+    // newly placed cards start at different points without storing extra data.
+    static func initialIndex(for key: String) -> Int {
+        var hash: UInt64 = 14_695_981_039_346_656_037
+        for byte in key.utf8 {
+            hash ^= UInt64(byte)
+            hash &*= 1_099_511_628_211
+        }
+        return Int(hash % UInt64(Poetry.poems.count))
     }
 }
 
