@@ -7,22 +7,41 @@ import OSLog
 private typealias ViewState<Value> = SwiftUI.State<Value>
 
 private extension AppAppearance {
-    var colorScheme: ColorScheme? {
+    var nsAppearance: NSAppearance? {
         switch self {
         case .system: nil
-        case .light: .light
-        case .dark: .dark
+        case .light: NSAppearance(named: .aqua)
+        case .dark: NSAppearance(named: .darkAqua)
+        }
+    }
+
+    @MainActor
+    func apply() {
+        let next = nsAppearance
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0
+            NSApplication.shared.appearance = next
+            for window in NSApplication.shared.windows {
+                window.appearance = next
+                window.contentView?.appearance = next
+                window.contentView?.needsDisplay = true
+                window.displayIfNeeded()
+            }
         }
     }
 }
 
 @main
 struct YijianApp: App {
-    @StateObject private var reading = ReadingStore()
+    @StateObject private var reading: ReadingStore
+    init() {
+        let store = ReadingStore()
+        _reading = StateObject(wrappedValue: store)
+        store.appearance.apply()
+    }
     var body: some Scene {
         WindowGroup("一笺") {
             ReadingView(store: reading)
-                .preferredColorScheme(reading.appearance.colorScheme)
                 .onAppear {
                     if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"), let icon = NSImage(contentsOf: url) {
                         NSApplication.shared.applicationIconImage = icon
@@ -46,13 +65,14 @@ struct YijianApp: App {
                     reading.open(url)
                     NSApplication.shared.activate(ignoringOtherApps: true)
                 }
+                .onChange(of: reading.appearance) { _, appearance in appearance.apply() }
         }
         .defaultSize(width: 800, height: 620)
         Window("画库", id: "paintings") {
-            ArtLibraryView().preferredColorScheme(reading.appearance.colorScheme)
+            ArtLibraryView()
         }.defaultSize(width: 1000, height: 780)
         Settings {
-            ReadingSettings(store: reading).preferredColorScheme(reading.appearance.colorScheme)
+            ReadingSettings(store: reading)
         }
     }
 }
@@ -169,10 +189,19 @@ struct ReadingSettings: View {
     @ViewState private var notice = ""
     @ViewState private var showNotice = false
     private func report(_ message: String) { notice = message; showNotice = true }
+    private var appearance: Binding<AppAppearance> {
+        Binding(
+            get: { store.appearance },
+            set: { value in
+                value.apply()
+                store.appearance = value
+            }
+        )
+    }
     var body: some View {
         Form {
             Section("外观") {
-                Picker("App 外观", selection: $store.appearance) {
+                Picker("App 外观", selection: appearance) {
                     ForEach(AppAppearance.allCases) { appearance in
                         Text(appearance.name).tag(appearance)
                     }
@@ -232,7 +261,7 @@ struct ReadingSettings: View {
             Section("桌面小组件") {
                 Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章、详情入口及国画模式。国画只在大尺寸小组件生效，上半部画、下半部诗，默认关闭。各卡片单独设置，App 内的配色不会同步改变桌面卡片。")
                     .foregroundStyle(.secondary)
-                Text("从 V0.11.3 或更早版本升级后，请将桌面上已有的每张诗笺分别打开“编辑小组件”并点一次“完成”，让系统写入独立卡片标识。新放置的诗笺无需处理。")
+                Text("从 V0.11.4 或更早版本升级后，请将桌面上已有的每张诗笺分别打开“编辑小组件”并点一次“完成”，让系统保存各自的自动编号。新放置的诗笺无需处理。")
                     .font(.caption).foregroundStyle(.secondary)
                 Link("国画来源 · 大都会博物馆开放资源", destination: URL(string: "https://www.metmuseum.org/hubs/open-access")!)
                     .font(.caption)

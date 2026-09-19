@@ -4,6 +4,8 @@ import Foundation
         let firstInstance = PoetryConfiguration()
         let secondInstance = PoetryConfiguration()
         precondition(firstInstance.stableInstanceID != secondInstance.stableInstanceID)
+        precondition(firstInstance.stableInstanceID.count == 6)
+        precondition(firstInstance.stableInstanceID.allSatisfy { $0.isHexDigit && !$0.isLowercase })
         firstInstance.instanceID = "first-card"
         secondInstance.instanceID = "second-card"
         defer {
