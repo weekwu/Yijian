@@ -104,7 +104,7 @@ struct PoetryProvider: AppIntentTimelineProvider {
         return Poetry.poem(at: date, interval: configuration.frequency.seconds, anchor: selection.anchor, startIndex: selection.index)
     }
     private func storageKey(_ configuration: PoetryConfiguration) -> String {
-        "selection.v3.\(ink ? "ink" : "glass").\(configuration.cardSlot.rawValue)"
+        "selection.v3.\(ink ? "ink" : "glass").\(configuration.resolvedCardSlot.rawValue)"
     }
 }
 

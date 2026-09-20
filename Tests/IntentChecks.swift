@@ -5,6 +5,9 @@ import Foundation
         let secondInstance = PoetryConfiguration()
         firstInstance.cardSlot = .one
         secondInstance.cardSlot = .two
+        let legacyInstance = PoetryConfiguration()
+        legacyInstance.cardSlot = nil
+        precondition(legacyInstance.resolvedCardSlot == .one)
         defer {
             UserDefaults.standard.removeObject(forKey: "selection.v3.glass.one")
             UserDefaults.standard.removeObject(forKey: "selection.v3.glass.two")

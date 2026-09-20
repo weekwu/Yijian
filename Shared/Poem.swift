@@ -1535,7 +1535,10 @@ struct PoetryConfiguration: WidgetConfigurationIntent {
     // WidgetKit reloads every card of the same kind after an interaction and exposes no
     // placement identifier. An AppEnum is used because macOS reliably displays and archives
     // it in the widget editor, unlike an optional free-form string.
-    @Parameter(title: "独立卡片", default: .one) var cardSlot: WidgetCardSlot
+    @Parameter(title: "独立卡片") var cardSlot: WidgetCardSlot?
+    // Retain the removed v0.11.5 field so existing intent archives remain decodable.
+    // It is intentionally absent from parameterSummary and is no longer used for storage.
+    @Parameter(title: "旧版自动编号") var instanceID: String?
     @Parameter(title: "诗词字体", optionsProvider: WidgetFontOptions()) var fontChoice: String?
     var poetryFont: PoetryFont {
         // Existing v0.9.3 cards archive integer enum identifiers as "0"/"1"/"2".
@@ -1560,5 +1563,7 @@ struct PoetryConfiguration: WidgetConfigurationIntent {
     @Parameter(title: "显示详情按钮", default: true) var showSearch: Bool
     @Parameter(title: "国画模式（仅大尺寸）", default: false) var showPainting: Bool
 
-    init() {}
+    init() { cardSlot = .one }
+
+    var resolvedCardSlot: WidgetCardSlot { cardSlot ?? .one }
 }

@@ -53,7 +53,7 @@ struct YijianApp: App {
                         case .success(let widgets):
                             for widget in widgets {
                                 let configuration = widget.widgetConfigurationIntent(of: PoetryConfiguration.self)
-                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) slot=\(configuration?.cardSlot.rawValue ?? "missing", privacy: .public) font=\(configuration?.poetryFont.rawValue ?? "missing", privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
+                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) slot=\(configuration?.resolvedCardSlot.rawValue ?? "missing", privacy: .public) font=\(configuration?.poetryFont.rawValue ?? "missing", privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
                             }
                         case .failure:
                             Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("widget configuration query failed")
