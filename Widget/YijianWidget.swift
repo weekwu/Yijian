@@ -66,6 +66,9 @@ struct PoetryEntry: TimelineEntry {
 
 struct PoetryProvider: AppIntentTimelineProvider {
     let ink: Bool
+    func recommendations() -> [AppIntentRecommendation<PoetryConfiguration>] {
+        [AppIntentRecommendation(intent: PoetryConfiguration(), description: "一笺 · 默认配置")]
+    }
     func placeholder(in context: Context) -> PoetryEntry {
         PoetryEntry(date: .now, poem: Poetry.poems[0], key: "preview")
     }
