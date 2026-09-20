@@ -53,7 +53,7 @@ struct YijianApp: App {
                         case .success(let widgets):
                             for widget in widgets {
                                 let configuration = widget.widgetConfigurationIntent(of: PoetryConfiguration.self)
-                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) instance=\(configuration?.stableInstanceID ?? "missing", privacy: .public) font=\(configuration?.poetryFont.rawValue ?? "missing", privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
+                                Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("kind=\(widget.kind, privacy: .public) configured=\(configuration != nil, privacy: .public) slot=\(configuration?.cardSlot.rawValue ?? "missing", privacy: .public) font=\(configuration?.poetryFont.rawValue ?? "missing", privacy: .public) accent=\(configuration?.accent.rawValue ?? "missing", privacy: .public) highlight=\(configuration?.highlightEndings ?? false, privacy: .public)")
                             }
                         case .failure:
                             Logger(subsystem: "com.example.yijian", category: "WidgetAppearance").notice("widget configuration query failed")
@@ -261,7 +261,7 @@ struct ReadingSettings: View {
             Section("桌面小组件") {
                 Text("右键诗笺 → 编辑小组件，可设置轮换频率、换诗方式、字体、句末点色、印章、详情入口及国画模式。国画只在大尺寸小组件生效，上半部画、下半部诗，默认关闭。各卡片单独设置，App 内的配色不会同步改变桌面卡片。")
                     .foregroundStyle(.secondary)
-                Text("从 V0.11.4 或更早版本升级后，请将桌面上已有的每张诗笺分别打开“编辑小组件”并点一次“完成”，让系统保存各自的自动编号。新放置的诗笺无需处理。")
+                Text("同色诗笺需使用不同的“独立卡片”编号：逐张打开“编辑小组件”，依次选择第一笺、第二笺等。白色与墨色可分别从第一笺开始。")
                     .font(.caption).foregroundStyle(.secondary)
                 Link("国画来源 · 大都会博物馆开放资源", destination: URL(string: "https://www.metmuseum.org/hubs/open-access")!)
                     .font(.caption)

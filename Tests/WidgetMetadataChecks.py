@@ -7,13 +7,15 @@ app = Path(sys.argv[1])
 for bundle in (app, app / "Contents/PlugIns/YijianWidget.appex"):
     metadata = json.loads((bundle / "Contents/Resources/Metadata.appintents/extract.actionsdata").read_text())
     parameters = {p["name"]: p for p in metadata["actions"]["PoetryConfiguration"]["parameters"]}
-    assert "instanceID" in parameters, parameters
-    assert parameters["instanceID"]["title"]["key"] == "诗笺编号（自动）", parameters["instanceID"]
+    assert "cardSlot" in parameters, parameters
+    assert parameters["cardSlot"]["title"]["key"] == "独立卡片", parameters["cardSlot"]
     for name in ("fontChoice", "endingColor"):
         parameter = parameters[name]
         assert parameter["valueType"] == {"primitive": {"wrapper": {"typeIdentifier": 0}}}, parameter
         assert parameter["dynamicOptionsSupport"] != 0, parameter
     assert parameters["showPainting"]["valueType"] == {"primitive": {"wrapper": {"typeIdentifier": 1}}}
     assert not {"WidgetFontChoice", "WidgetAccentChoice"}.intersection(e["identifier"] for e in metadata["enums"])
-    print(f"PASS: {bundle.name}: card ID is exported; font/color use native strings with option providers")
+    enums = {e["identifier"] for e in metadata["enums"]}
+    assert "WidgetCardSlot" in enums, enums
+    print(f"PASS: {bundle.name}: card slot enum is exported; font/color use native strings with option providers")
 print("This checks shipping metadata; it does not simulate the OS editor save/restore.")

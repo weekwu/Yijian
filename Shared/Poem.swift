@@ -1518,14 +1518,24 @@ struct WidgetAccentOptions: DynamicOptionsProvider {
     func defaultResult() async -> String? { "朱红" }
 }
 
+enum WidgetCardSlot: String, AppEnum, CaseIterable {
+    case one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "独立卡片"
+    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [
+        .one: "第一笺", .two: "第二笺", .three: "第三笺", .four: "第四笺",
+        .five: "第五笺", .six: "第六笺", .seven: "第七笺", .eight: "第八笺",
+        .nine: "第九笺", .ten: "第十笺", .eleven: "第十一笺", .twelve: "第十二笺"
+    ]
+}
+
 struct PoetryConfiguration: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "一笺设置"
     static var description = IntentDescription("选择自动轮换频率。轻点诗笺可立即换一首。")
-    static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$frequency; \.$randomOrder; \.$fontChoice; \.$highlightEndings; \.$endingColor; \.$showSeal; \.$showSearch; \.$showPainting; \.$instanceID } }
-    // WidgetKit reloads every card of the same kind after an interaction and provides no
-    // placement identifier to the provider. This short value must remain a visible intent
-    // parameter so macOS archives it with each card instead of recreating it on every decode.
-    @Parameter(title: "诗笺编号（自动）") var instanceID: String?
+    static var parameterSummary: some ParameterSummary { Summary("配置一笺") { \.$cardSlot; \.$frequency; \.$randomOrder; \.$fontChoice; \.$highlightEndings; \.$endingColor; \.$showSeal; \.$showSearch; \.$showPainting } }
+    // WidgetKit reloads every card of the same kind after an interaction and exposes no
+    // placement identifier. An AppEnum is used because macOS reliably displays and archives
+    // it in the widget editor, unlike an optional free-form string.
+    @Parameter(title: "独立卡片", default: .one) var cardSlot: WidgetCardSlot
     @Parameter(title: "诗词字体", optionsProvider: WidgetFontOptions()) var fontChoice: String?
     var poetryFont: PoetryFont {
         // Existing v0.9.3 cards archive integer enum identifiers as "0"/"1"/"2".
@@ -1550,16 +1560,5 @@ struct PoetryConfiguration: WidgetConfigurationIntent {
     @Parameter(title: "显示详情按钮", default: true) var showSearch: Bool
     @Parameter(title: "国画模式（仅大尺寸）", default: false) var showPainting: Bool
 
-    init() {
-        instanceID = Self.makeInstanceID()
-    }
-
-    var stableInstanceID: String {
-        let value = instanceID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return value.isEmpty ? "legacy" : value
-    }
-
-    private static func makeInstanceID() -> String {
-        String(UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(6))
-    }
+    init() {}
 }
