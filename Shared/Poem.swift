@@ -1,5 +1,6 @@
 import Foundation
 import AppIntents
+import WidgetKit
 
 struct Poem: Identifiable, Equatable, Sendable {
     let id: String
@@ -1526,6 +1527,33 @@ enum WidgetCardSlot: String, AppEnum, CaseIterable {
         .five: "第五笺", .six: "第六笺", .seven: "第七笺", .eight: "第八笺",
         .nine: "第九笺", .ten: "第十笺", .eleven: "第十一笺", .twelve: "第十二笺"
     ]
+
+    static func firstAvailable(excluding used: Set<Self>) -> Self {
+        allCases.first { !used.contains($0) } ?? .one
+    }
+}
+
+struct WidgetCardSlotOptions: DynamicOptionsProvider {
+    func results() async throws -> [WidgetCardSlot] { WidgetCardSlot.allCases }
+
+    func defaultResult() async -> WidgetCardSlot? {
+        let used = await withCheckedContinuation { continuation in
+            WidgetCenter.shared.getCurrentConfigurations { result in
+                let slots: Set<WidgetCardSlot>
+                switch result {
+                case .success(let widgets):
+                    slots = Set(widgets.compactMap { widget in
+                        guard widget.kind == "YijianPoetry" || widget.kind == "YijianPoetryInk" else { return nil }
+                        return widget.widgetConfigurationIntent(of: PoetryConfiguration.self)?.resolvedCardSlot
+                    })
+                case .failure:
+                    slots = []
+                }
+                continuation.resume(returning: slots)
+            }
+        }
+        return WidgetCardSlot.firstAvailable(excluding: used)
+    }
 }
 
 struct PoetryConfiguration: WidgetConfigurationIntent {
@@ -1535,7 +1563,7 @@ struct PoetryConfiguration: WidgetConfigurationIntent {
     // WidgetKit reloads every card of the same kind after an interaction and exposes no
     // placement identifier. An AppEnum is used because macOS reliably displays and archives
     // it in the widget editor, unlike an optional free-form string.
-    @Parameter(title: "独立卡片") var cardSlot: WidgetCardSlot?
+    @Parameter(title: "独立卡片", optionsProvider: WidgetCardSlotOptions()) var cardSlot: WidgetCardSlot?
     // Retain the removed v0.11.5 field so existing intent archives remain decodable.
     // It is intentionally absent from parameterSummary and is no longer used for storage.
     @Parameter(title: "旧版自动编号") var instanceID: String?
@@ -1563,7 +1591,7 @@ struct PoetryConfiguration: WidgetConfigurationIntent {
     @Parameter(title: "显示详情按钮", default: true) var showSearch: Bool
     @Parameter(title: "国画模式（仅大尺寸）", default: false) var showPainting: Bool
 
-    init() { cardSlot = .one }
+    init() {}
 
     var resolvedCardSlot: WidgetCardSlot { cardSlot ?? .one }
 }

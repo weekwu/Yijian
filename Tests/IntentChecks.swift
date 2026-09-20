@@ -55,6 +55,15 @@ import Foundation
             }
         }
         precondition(WidgetCardSlot.caseDisplayRepresentations.count == 12)
+        var usedSlots = Set<WidgetCardSlot>()
+        let allocated = (0..<6).map { _ -> WidgetCardSlot in
+            let slot = WidgetCardSlot.firstAvailable(excluding: usedSlots)
+            usedSlots.insert(slot)
+            return slot
+        }
+        precondition(allocated == [.one, .two, .three, .four, .five, .six])
+        usedSlots.remove(.three)
+        precondition(WidgetCardSlot.firstAvailable(excluding: usedSlots) == .three)
         print("PASS: independent widget slots, string option providers and 18 timeline combinations; does NOT verify OS configuration archive decoding")
         let paintings = (0..<50).map { PaintingArtwork(objectID: $0, title: "test", artistDisplayName: "test", file: "test.jpg", objectURL: "https://example.invalid") }
         let anchor = Date(timeIntervalSince1970: 123456)
