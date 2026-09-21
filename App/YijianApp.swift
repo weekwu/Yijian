@@ -24,7 +24,7 @@ private enum AppMenuPolish {
     }
 
     static func trimEditMenu(_ editMenu: NSMenu) {
-        let useful = Set(["复制当前诗词", "搜索诗词"])
+        let useful = Set(["复制当前诗词", "粘贴", "全选", "搜索诗词"])
         for item in editMenu.items where !useful.contains(item.title) {
             editMenu.removeItem(item)
         }
@@ -217,6 +217,10 @@ private struct ReadingCommands: Commands {
         CommandGroup(replacing: .pasteboard) {
             Button("复制当前诗词") { copyCurrentPoem() }
                 .keyboardShortcut("c", modifiers: .command)
+            Button("粘贴") { NSApp.sendAction(#selector(NSText.paste(_:)), to: nil, from: nil) }
+                .keyboardShortcut("v", modifiers: .command)
+            Button("全选") { NSApp.sendAction(#selector(NSText.selectAll(_:)), to: nil, from: nil) }
+                .keyboardShortcut("a", modifiers: .command)
         }
         CommandGroup(replacing: .textEditing) {
             Button("搜索诗词") { store.requestSearch() }
