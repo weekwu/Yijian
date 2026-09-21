@@ -6,6 +6,31 @@ import OSLog
 
 private typealias ViewState<Value> = SwiftUI.State<Value>
 
+private final class EditMenuCleaner: NSObject, NSMenuDelegate {
+    static let shared = EditMenuCleaner()
+    func menuWillOpen(_ menu: NSMenu) { AppMenuPolish.trimEditMenu(menu) }
+}
+
+private enum AppMenuPolish {
+    @MainActor
+    static func apply() {
+        guard let mainMenu = NSApplication.shared.mainMenu else { return }
+        for item in mainMenu.items where ["格式", "Format"].contains(item.title) {
+            mainMenu.removeItem(item)
+        }
+        guard let editMenu = mainMenu.items.first(where: { ["编辑", "Edit"].contains($0.title) })?.submenu else { return }
+        editMenu.delegate = EditMenuCleaner.shared
+        trimEditMenu(editMenu)
+    }
+
+    static func trimEditMenu(_ editMenu: NSMenu) {
+        let useful = Set(["复制当前诗词", "搜索诗词"])
+        for item in editMenu.items where !useful.contains(item.title) {
+            editMenu.removeItem(item)
+        }
+    }
+}
+
 private extension AppAppearance {
     var nsAppearance: NSAppearance? {
         switch self {
@@ -43,6 +68,7 @@ struct YijianApp: App {
         WindowGroup("一笺") {
             ReadingView(store: reading)
                 .onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { AppMenuPolish.apply() }
                     if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"), let icon = NSImage(contentsOf: url) {
                         NSApplication.shared.applicationIconImage = icon
                     }
@@ -68,6 +94,7 @@ struct YijianApp: App {
                 .onChange(of: reading.appearance) { _, appearance in appearance.apply() }
         }
         .defaultSize(width: 800, height: 620)
+        .commands { ReadingCommands(store: reading) }
         Window("画库", id: "paintings") {
             ArtLibraryView()
         }.defaultSize(width: 1000, height: 780)
@@ -83,6 +110,7 @@ struct ReadingView: View {
     @ViewState private var query = ""
     @ViewState private var favoritesOnly = false
     @ViewState private var copied = false
+    @FocusState private var searchFocused: Bool
     private var poems: [Poem] { store.poems(matching: query, favoritesOnly: favoritesOnly) }
     var body: some View {
         NavigationSplitView {
@@ -120,7 +148,6 @@ struct ReadingView: View {
             }
             .padding(.top, 12)
             .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
-            .searchable(text: $query, prompt: "篇名、作者或全文")
         } detail: {
             VStack(spacing: 0) {
                 ScrollView {
@@ -165,8 +192,54 @@ struct ReadingView: View {
             }.background(.ultraThinMaterial)
         }
         .frame(minWidth: 680, minHeight: 460)
-        .toolbar { Button("画库", systemImage: "photo.on.rectangle") { openWindow(id: "paintings") } }
+        .toolbar {
+            Button("画库", systemImage: "photo.on.rectangle") { openWindow(id: "paintings") }
+            HStack(spacing: 7) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("篇名、作者或全文", text: $query)
+                    .textFieldStyle(.plain)
+                    .focused($searchFocused)
+            }
+            .padding(.horizontal, 10).frame(width: 260, height: 28)
+            .background(.primary.opacity(0.04), in: Capsule())
+            .overlay(Capsule().stroke(.primary.opacity(0.08)))
+        }
         .onChange(of: store.poem.id) { _, _ in copied = false }
+        .onChange(of: store.searchRequest) { _, _ in searchFocused = true }
+    }
+}
+
+private struct ReadingCommands: Commands {
+    @ObservedObject var store: ReadingStore
+
+    var body: some Commands {
+        CommandGroup(replacing: .undoRedo) { }
+        CommandGroup(replacing: .pasteboard) {
+            Button("复制当前诗词") { copyCurrentPoem() }
+                .keyboardShortcut("c", modifiers: .command)
+        }
+        CommandGroup(replacing: .textEditing) {
+            Button("搜索诗词") { store.requestSearch() }
+                .keyboardShortcut("f", modifiers: .command)
+        }
+        CommandGroup(replacing: .textFormatting) { }
+        CommandMenu("阅读") {
+            Button("上一首") { store.previous() }
+                .keyboardShortcut("[", modifiers: .command)
+                .disabled(store.history.isEmpty)
+            Button("换一笺") { store.next() }
+                .keyboardShortcut("]", modifiers: .command)
+            Divider()
+            Button(store.isFavorite ? "取消收藏" : "收藏当前诗词") { store.toggleFavorite() }
+                .keyboardShortcut("d", modifiers: .command)
+            Button("上网搜索当前作品") { NSWorkspace.shared.open(store.poem.searchURL) }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+        }
+    }
+
+    private func copyCurrentPoem() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(store.copyText, forType: .string)
     }
 }
 

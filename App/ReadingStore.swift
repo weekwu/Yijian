@@ -30,6 +30,7 @@ final class ReadingStore: ObservableObject {
     @Published var highlightEndings: Bool { didSet { defaults.set(highlightEndings, forKey: "highlightEndings") } }
     @Published var accent: PoetryAccent { didSet { defaults.set(accent.rawValue, forKey: "poetryAccent") } }
     @Published var appearance: AppAppearance { didSet { defaults.set(appearance.rawValue, forKey: "appAppearance") } }
+    @Published private(set) var searchRequest = 0
     private let tags: [String: [String]]
     private let defaults: UserDefaults
     private let fullPoems: [String: String]
@@ -106,6 +107,7 @@ final class ReadingStore: ObservableObject {
         if isFavorite { favorites.remove(poem.id) } else { favorites.insert(poem.id) }
         defaults.set(favorites.sorted(), forKey: "favorites")
     }
+    func requestSearch() { searchRequest &+= 1 }
     func exportFavorites() throws -> Data {
         let records = Poetry.poems.filter { favorites.contains($0.id) }.map {
             FavoriteRecord(id: $0.id, title: $0.title, author: $0.author)
