@@ -118,7 +118,7 @@ struct ReadingView: View {
                 Picker("诗库范围", selection: $favoritesOnly) {
                     Text("全部作品").tag(false)
                     Text("收藏").tag(true)
-                }.pickerStyle(.segmented).padding(.horizontal, 12)
+                }.labelsHidden().pickerStyle(.segmented).padding(.horizontal, 12)
                 if store.showCollections {
                     Picker("诗集", selection: $store.collection) {
                         Text("全部诗集").tag("")
